@@ -147,6 +147,16 @@
     .core-panel {
         padding: 1.75rem;
     }
+
+    /* Projects — single column on tablet & mobile */
+    .proj-head {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .proj-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ---------- Mobile ---------- */
@@ -273,6 +283,25 @@
     /* Payment — single column on mobile */
     .payment-card {
         padding: 1.75rem 1.25rem;
+    }
+
+    /* Projects — mobile polish */
+    .proj-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .proj-card-inner {
+        padding: 1.35rem;
+    }
+
+    .proj-highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .proj-action {
+        width: 100%;
+        justify-content: center;
     }
 }
 

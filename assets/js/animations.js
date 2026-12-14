@@ -202,20 +202,20 @@
     // 5. STAGGERED GRID ANIMATIONS (Offset & Delay principle)
     // =========================================================
     function initStaggerAnimations() {
-        // Project cards stagger (scoped to #projects so #experience/#education are never gated)
-        gsap.from('.projects .project-card', {
+        // Project cards stagger (supports redesigned .proj-card showcase)
+        gsap.from('.projects .proj-card', {
             scrollTrigger: {
-                trigger: '.projects .row',
+                trigger: '.projects .proj-grid',
                 start: 'top 95%',
                 once: true,
             },
             opacity: 0,
-            y: 24,
+            y: 22,
             stagger: {
-                each: 0.08,
+                each: 0.06,
                 from: 'start',
             },
-            duration: 0.5,
+            duration: 0.45,
             ease: EASING.cubicOut,
             immediateRender: false,
             clearProps: 'transform,opacity',
@@ -395,7 +395,7 @@
     // =========================================================
     function initCardHoverEffects() {
         // Add perspective to cards
-        const cards = document.querySelectorAll('.project-card, .wid-card, .expertise-block, .why-card, .mv-card');
+        const cards = document.querySelectorAll('.project-card, .proj-card, .wid-card, .expertise-block, .why-card, .mv-card');
 
         cards.forEach(card => {
             card.style.transformStyle = 'preserve-3d';
@@ -684,7 +684,7 @@
         const selector = [
             '.eyebrow', '.section-title', '.section-lead',
             '.expertise-tag', '.tech-tag', '.fact-item', '.philosophy-item',
-            '.why-card', '.mv-card', '.project-card', '.wid-card',
+            '.why-card', '.mv-card', '.project-card', '.proj-card', '.wid-card',
             '.expertise-block', '.footer-main > div', '.footer-bottom',
         ].join(', ');
 

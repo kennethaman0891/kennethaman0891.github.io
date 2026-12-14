@@ -87,8 +87,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
 
     <!-- Site styles -->
-    <link href="assets/css/style.css?v=30" rel="stylesheet">
-    <link href="assets/css/responsive.css?v=19" rel="stylesheet">
+    <link href="assets/css/style.css?v=31" rel="stylesheet">
+    <link href="assets/css/responsive.css?v=20" rel="stylesheet">
 
     <!-- GSAP Animation Library (with SRI) -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
@@ -853,277 +853,496 @@
 </section>
 <section id="projects" class="section projects">
     <div class="container">
-        <div class="section-head text-center">    <span class="eyebrow" data-reveal data-reveal-delay="60">Featured Work</span>    <h2 class="section-title mx-auto" data-reveal data-reveal-delay="60">Projects I&apos;ve Built</h2>    <p class="section-lead mx-auto" data-reveal data-reveal-delay="120">Real systems, real businesses. Every project below was delivered end-to-end — from database design to deployment.</p></div>
-        <div class="row g-4">
-                            <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="0">
-                    <div class="project-card h-100">
-                        <div class="project-bar" data-bg-color="#D9541E"></div>
-                        <div class="project-body">
-                            <div class="project-category">Education &amp; Automation</div>
-                            <h3 class="project-title">Veerappa Nisty Engineering College</h3>
-                            <div class="project-role"><i class="bi bi-person-badge"></i> AI Automation &amp; Full Stack Software Developer</div>
-                            <p class="project-desc">Independently launched a production PHP/MySQL institutional website with a custom administration panel, dynamic content management, SEO controls, media management, and automated announcements. Client Project, Digisnare Technologies.</p>
+        
+        <!-- Split Editorial Header -->
+        <div class="section-head proj-head">
+            <div class="proj-head-main">
+                <span class="eyebrow" data-reveal>Featured Work</span>
+                <h2 class="section-title" data-reveal data-reveal-delay="60">
+                    Projects I&rsquo;ve Built
+                </h2>
+            </div>
+            <div class="proj-head-aside" data-reveal data-reveal-delay="120">
+                <p class="section-lead">
+                    Real systems, real businesses. Every project below was architected and delivered end-to-end &mdash; from database schema to production deployment.
+                </p>
+                <ul class="proj-stats" aria-label="Project summary">
+                    <li class="proj-stat">
+                        <strong>6</strong>
+                        <span>Shipped Systems</span>
+                    </li>
+                    <li class="proj-stat">
+                        <strong>2</strong>
+                        <span>Live Client Sites</span>
+                    </li>
+                    <li class="proj-stat">
+                        <strong>4</strong>
+                        <span>Open-Source Repos</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
 
-                            <div class="project-highlights">
-                                                                <ul class="project-results">
-                                                                            <li><i class="bi bi-check2"></i>Complete Dynamic Website</li>
-                                                                            <li><i class="bi bi-check2"></i>Custom Admin Panel</li>
-                                                                            <li><i class="bi bi-check2"></i>Admin Panel Automation</li>
-                                                                            <li><i class="bi bi-check2"></i>Dynamic CMS</li>
-                                                                            <li><i class="bi bi-check2"></i>SEO Management</li>
-                                                                            <li><i class="bi bi-check2"></i>Gallery Management</li>
-                                                                    </ul>
-                                                                    <details class="project-more">
-                                        <summary>10 more highlights</summary>
-                                        <ul class="project-results project-results-extra">
-                                                                                            <li><i class="bi bi-check2"></i>Department Pages</li>
-                                                                                            <li><i class="bi bi-check2"></i>Placement Module</li>
-                                                                                            <li><i class="bi bi-check2"></i>Content Blocks</li>
-                                                                                            <li><i class="bi bi-check2"></i>Dynamic Footer</li>
-                                                                                            <li><i class="bi bi-check2"></i>Announcement System</li>
-                                                                                            <li><i class="bi bi-check2"></i>Authentication</li>
-                                                                                            <li><i class="bi bi-check2"></i>Database Design</li>
-                                                                                            <li><i class="bi bi-check2"></i>Media Management</li>
-                                                                                            <li><i class="bi bi-check2"></i>Responsive Design</li>
-                                                                                            <li><i class="bi bi-check2"></i>Performance Optimization</li>
-                                                                                    </ul>
-                                    </details>
-                                                            </div>
+        <!-- Category Filter Bar -->
+        <div class="proj-toolbar" data-reveal data-reveal-delay="140">
+            <div class="proj-filters" role="group" aria-label="Filter projects by discipline">
+                                    <button type="button"
+                            class="proj-filter-btn is-active"
+                            data-proj-filter="all"
+                            aria-pressed="true">
+                        All Work                    </button>
+                                    <button type="button"
+                            class="proj-filter-btn"
+                            data-proj-filter="ai"
+                            aria-pressed="false">
+                        AI &amp; Systems                    </button>
+                                    <button type="button"
+                            class="proj-filter-btn"
+                            data-proj-filter="web"
+                            aria-pressed="false">
+                        Full-Stack &amp; Web                    </button>
+                                    <button type="button"
+                            class="proj-filter-btn"
+                            data-proj-filter="automation"
+                            aria-pressed="false">
+                        Automation                    </button>
+                            </div>
+            <div class="proj-count" aria-live="polite">
+                Showing <span id="projVisibleCount">6</span> of 6 projects
+            </div>
+        </div>
 
-                            <div class="project-tech">
-                                                                    <span class="tech-tag">PHP</span>
-                                                                    <span class="tech-tag">MySQL</span>
-                                                                    <span class="tech-tag">JavaScript</span>
-                                                                    <span class="tech-tag">Bootstrap</span>
-                                                                    <span class="tech-tag">HTML5</span>
-                                                                    <span class="tech-tag">CSS3</span>
-                                                            </div>
+        <!-- Case-Study Showcase Grid -->
+        <div class="proj-grid" id="projGrid">
+                            <article class="proj-card proj-card--lead"
+                         data-proj-group="automation"
+                         data-reveal
+                         data-reveal-delay="0">
+                    <div class="proj-accent-bar" data-bg-color="#D9541E"></div>
 
-                                                            <a href="https://veerappanistyecs.org/" class="btn btn-sm project-link"
-                                   target="_blank" rel="noopener noreferrer">
-                                    <i class="bi bi-box-arrow-up-right"></i> Visit Website                                </a>
+                    <div class="proj-card-inner">
+                        <header class="proj-card-top">
+                            <div class="proj-meta-left">
+                                <span class="proj-index" aria-hidden="true">01</span>
+                                <span class="proj-category">Education &amp; Automation</span>
+                            </div>
+                            <span class="proj-status is-live">
+                                <span class="proj-status-dot" aria-hidden="true"></span>
+                                Live Production                            </span>
+                        </header>
+
+                        <h3 class="proj-title">Veerappa Nisty Engineering College</h3>
+
+                        <div class="proj-role">
+                            <i class="bi bi-person-badge" aria-hidden="true"></i>
+                            <span>AI Automation &amp; Full Stack Software Developer</span>
+                        </div>
+
+                        <p class="proj-desc">Independently launched a production PHP/MySQL institutional website with a custom administration panel, dynamic content management, SEO controls, media management, and automated announcements. Client Project, Digisnare Technologies.</p>
+
+                        <div class="proj-deliverables">
+                            <div class="proj-deliverables-label">Key Deliverables</div>
+                            <ul class="proj-highlights">
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Complete Dynamic Website</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Custom Admin Panel</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Admin Panel Automation</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Dynamic CMS</span></li>
+                                                            </ul>
+
+                                                            <details class="proj-more">
+                                    <summary>+12 more deliverables</summary>
+                                    <ul class="proj-highlights proj-highlights-extra">
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>SEO Management</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Gallery Management</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Department Pages</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Placement Module</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Content Blocks</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Dynamic Footer</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Announcement System</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Authentication</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Database Design</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Media Management</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Responsive Design</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Performance Optimization</span></li>
+                                                                            </ul>
+                                </details>
                                                     </div>
+
+                        <footer class="proj-card-footer">
+                            <div class="proj-tech" aria-label="Technologies used">
+                                                                    <span class="proj-tech-tag">PHP</span>
+                                                                    <span class="proj-tech-tag">MySQL</span>
+                                                                    <span class="proj-tech-tag">JavaScript</span>
+                                                                    <span class="proj-tech-tag">Bootstrap</span>
+                                                                    <span class="proj-tech-tag">HTML5</span>
+                                                                    <span class="proj-tech-tag">CSS3</span>
+                                                            </div>
+
+                                                            <a href="https://veerappanistyecs.org/"
+                                   class="proj-action"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                    <span>Visit Website</span>
+                                    <i class="bi bi-arrow-up-right proj-action-arrow" aria-hidden="true"></i>
+                                </a>
+                                                    </footer>
                     </div>
-                </div>
-                            <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="60">
-                    <div class="project-card h-100">
-                        <div class="project-bar" data-bg-color="#1E6B8A"></div>
-                        <div class="project-body">
-                            <div class="project-category">E-Commerce &amp; Web Redesign</div>
-                            <h3 class="project-title">Kitchen Zone Interiors (KZ)</h3>
-                            <div class="project-role"><i class="bi bi-person-badge"></i> Full Stack Developer</div>
-                            <p class="project-desc">Independently shipped a production PHP/MySQL business website with custom administration, portfolio and inquiry workflows, and an SEO-friendly page structure. Client Project, Digisnare Technologies.</p>
+                </article>
+                            <article class="proj-card"
+                         data-proj-group="web"
+                         data-reveal
+                         data-reveal-delay="70">
+                    <div class="proj-accent-bar" data-bg-color="#1E6B8A"></div>
 
-                            <div class="project-highlights">
-                                                                <ul class="project-results">
-                                                                            <li><i class="bi bi-check2"></i>Complete PHP Redesign</li>
-                                                                            <li><i class="bi bi-check2"></i>Custom Admin Panel</li>
-                                                                            <li><i class="bi bi-check2"></i>Dynamic Product Catalog</li>
-                                                                            <li><i class="bi bi-check2"></i>Portfolio Workflows</li>
-                                                                            <li><i class="bi bi-check2"></i>Inquiry Workflows</li>
-                                                                            <li><i class="bi bi-check2"></i>Service Management</li>
-                                                                    </ul>
-                                                                    <details class="project-more">
-                                        <summary>5 more highlights</summary>
-                                        <ul class="project-results project-results-extra">
-                                                                                            <li><i class="bi bi-check2"></i>E-Commerce Features</li>
-                                                                                            <li><i class="bi bi-check2"></i>Database Design</li>
-                                                                                            <li><i class="bi bi-check2"></i>Responsive Design</li>
-                                                                                            <li><i class="bi bi-check2"></i>SEO Optimization</li>
-                                                                                            <li><i class="bi bi-check2"></i>AI Automation</li>
-                                                                                    </ul>
-                                    </details>
-                                                            </div>
+                    <div class="proj-card-inner">
+                        <header class="proj-card-top">
+                            <div class="proj-meta-left">
+                                <span class="proj-index" aria-hidden="true">02</span>
+                                <span class="proj-category">E-Commerce &amp; Web Redesign</span>
+                            </div>
+                            <span class="proj-status is-live">
+                                <span class="proj-status-dot" aria-hidden="true"></span>
+                                Live Production                            </span>
+                        </header>
 
-                            <div class="project-tech">
-                                                                    <span class="tech-tag">PHP</span>
-                                                                    <span class="tech-tag">MySQL</span>
-                                                                    <span class="tech-tag">JavaScript</span>
-                                                                    <span class="tech-tag">Bootstrap</span>
-                                                                    <span class="tech-tag">HTML5</span>
-                                                                    <span class="tech-tag">CSS3</span>
-                                                                    <span class="tech-tag">AI Automation</span>
-                                                            </div>
+                        <h3 class="proj-title">Kitchen Zone Interiors (KZ)</h3>
 
-                                                            <a href="https://kitchenzoneinteriors.com/" class="btn btn-sm project-link"
-                                   target="_blank" rel="noopener noreferrer">
-                                    <i class="bi bi-box-arrow-up-right"></i> Visit Website                                </a>
+                        <div class="proj-role">
+                            <i class="bi bi-person-badge" aria-hidden="true"></i>
+                            <span>Full Stack Developer</span>
+                        </div>
+
+                        <p class="proj-desc">Independently shipped a production PHP/MySQL business website with custom administration, portfolio and inquiry workflows, and an SEO-friendly page structure. Client Project, Digisnare Technologies.</p>
+
+                        <div class="proj-deliverables">
+                            <div class="proj-deliverables-label">Key Deliverables</div>
+                            <ul class="proj-highlights">
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Complete PHP Redesign</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Custom Admin Panel</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Dynamic Product Catalog</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Portfolio Workflows</span></li>
+                                                            </ul>
+
+                                                            <details class="proj-more">
+                                    <summary>+7 more deliverables</summary>
+                                    <ul class="proj-highlights proj-highlights-extra">
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Inquiry Workflows</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Service Management</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>E-Commerce Features</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Database Design</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Responsive Design</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>SEO Optimization</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>AI Automation</span></li>
+                                                                            </ul>
+                                </details>
                                                     </div>
+
+                        <footer class="proj-card-footer">
+                            <div class="proj-tech" aria-label="Technologies used">
+                                                                    <span class="proj-tech-tag">PHP</span>
+                                                                    <span class="proj-tech-tag">MySQL</span>
+                                                                    <span class="proj-tech-tag">JavaScript</span>
+                                                                    <span class="proj-tech-tag">Bootstrap</span>
+                                                                    <span class="proj-tech-tag">HTML5</span>
+                                                                    <span class="proj-tech-tag">CSS3</span>
+                                                                    <span class="proj-tech-tag">AI Automation</span>
+                                                            </div>
+
+                                                            <a href="https://kitchenzoneinteriors.com/"
+                                   class="proj-action"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                    <span>Visit Website</span>
+                                    <i class="bi bi-arrow-up-right proj-action-arrow" aria-hidden="true"></i>
+                                </a>
+                                                    </footer>
                     </div>
-                </div>
-                            <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="120">
-                    <div class="project-card h-100">
-                        <div class="project-bar" data-bg-color="#C44615"></div>
-                        <div class="project-body">
-                            <div class="project-category">AI Systems &amp; Desktop Apps</div>
-                            <h3 class="project-title">Task Orchestrator (TO)</h3>
-                            <div class="project-role"><i class="bi bi-person-badge"></i> Architect &amp; AI Systems Engineer</div>
-                            <p class="project-desc">Cross-platform AI multi-agent desktop workstation (v2.3.1 desktop release) orchestrating 4 AI coding agents (OpenCode, Claude, Codex, Gemini) through real terminal workspaces with a 3-tier Rust/Tauri + FastAPI + React 19 architecture.</p>
+                </article>
+                            <article class="proj-card"
+                         data-proj-group="ai"
+                         data-reveal
+                         data-reveal-delay="0">
+                    <div class="proj-accent-bar" data-bg-color="#C44615"></div>
 
-                            <div class="project-highlights">
-                                                                <ul class="project-results">
-                                                                            <li><i class="bi bi-check2"></i>v2.3.1 Cross-Platform Desktop Release</li>
-                                                                            <li><i class="bi bi-check2"></i>4 AI Agents Orchestration</li>
-                                                                            <li><i class="bi bi-check2"></i>3-Tier System Architecture</li>
-                                                                            <li><i class="bi bi-check2"></i>Native PTY Sessions (Rust/Tauri)</li>
-                                                                            <li><i class="bi bi-check2"></i>Task &amp; State Orchestration (FastAPI)</li>
-                                                                            <li><i class="bi bi-check2"></i>Real-Time Terminal Streaming</li>
-                                                                    </ul>
-                                                                    <details class="project-more">
-                                        <summary>14 more highlights</summary>
-                                        <ul class="project-results project-results-extra">
-                                                                                            <li><i class="bi bi-check2"></i>Per-Session Write Queues</li>
-                                                                                            <li><i class="bi bi-check2"></i>Bounded Queues &amp; Prioritized Rendering</li>
-                                                                                            <li><i class="bi bi-check2"></i>Throttled Hidden Panes</li>
-                                                                                            <li><i class="bi bi-check2"></i>1-16 Pane Layouts with Drag-Resize</li>
-                                                                                            <li><i class="bi bi-check2"></i>Proportional Expand/Restore</li>
-                                                                                            <li><i class="bi bi-check2"></i>Workspace Task Center</li>
-                                                                                            <li><i class="bi bi-check2"></i>Per-Terminal &amp; Bulk Task Dispatch</li>
-                                                                                            <li><i class="bi bi-check2"></i>Live PTY Session Dispatch</li>
-                                                                                            <li><i class="bi bi-check2"></i>Per-Agent/Per-Model Token Tracking</li>
-                                                                                            <li><i class="bi bi-check2"></i>Persistent Terminal State</li>
-                                                                                            <li><i class="bi bi-check2"></i>Full-Screen TUI Detection</li>
-                                                                                            <li><i class="bi bi-check2"></i>Sidecar Lifecycle Management</li>
-                                                                                            <li><i class="bi bi-check2"></i>WebSocket Reconnect &amp; Process Sync</li>
-                                                                                            <li><i class="bi bi-check2"></i>Workspace Persistence</li>
-                                                                                    </ul>
-                                    </details>
-                                                            </div>
+                    <div class="proj-card-inner">
+                        <header class="proj-card-top">
+                            <div class="proj-meta-left">
+                                <span class="proj-index" aria-hidden="true">03</span>
+                                <span class="proj-category">AI Systems &amp; Desktop Apps</span>
+                            </div>
+                            <span class="proj-status is-oss">
+                                <span class="proj-status-dot" aria-hidden="true"></span>
+                                Open Source                            </span>
+                        </header>
 
-                            <div class="project-tech">
-                                                                    <span class="tech-tag">Tauri v2</span>
-                                                                    <span class="tech-tag">Rust</span>
-                                                                    <span class="tech-tag">React 19</span>
-                                                                    <span class="tech-tag">TypeScript</span>
-                                                                    <span class="tech-tag">Python</span>
-                                                                    <span class="tech-tag">FastAPI</span>
-                                                                    <span class="tech-tag">xterm.js</span>
-                                                                    <span class="tech-tag">WebSockets</span>
-                                                                    <span class="tech-tag">portable-pty</span>
-                                                                    <span class="tech-tag">CSS Grid</span>
-                                                                    <span class="tech-tag">tmux</span>
-                                                            </div>
+                        <h3 class="proj-title">Task Orchestrator (TO)</h3>
 
-                                                            <a href="https://github.com/kennethaman0891/task-orchestrator" class="btn btn-sm project-link"
-                                   target="_blank" rel="noopener noreferrer">
-                                    <i class="bi bi-github"></i> View on GitHub                                </a>
+                        <div class="proj-role">
+                            <i class="bi bi-person-badge" aria-hidden="true"></i>
+                            <span>Architect &amp; AI Systems Engineer</span>
+                        </div>
+
+                        <p class="proj-desc">Cross-platform AI multi-agent desktop workstation (v2.3.1 desktop release) orchestrating 4 AI coding agents (OpenCode, Claude, Codex, Gemini) through real terminal workspaces with a 3-tier Rust/Tauri + FastAPI + React 19 architecture.</p>
+
+                        <div class="proj-deliverables">
+                            <div class="proj-deliverables-label">Key Deliverables</div>
+                            <ul class="proj-highlights">
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>v2.3.1 Cross-Platform Desktop Release</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>4 AI Agents Orchestration</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>3-Tier System Architecture</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Native PTY Sessions (Rust/Tauri)</span></li>
+                                                            </ul>
+
+                                                            <details class="proj-more">
+                                    <summary>+16 more deliverables</summary>
+                                    <ul class="proj-highlights proj-highlights-extra">
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Task &amp; State Orchestration (FastAPI)</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Real-Time Terminal Streaming</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Per-Session Write Queues</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Bounded Queues &amp; Prioritized Rendering</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Throttled Hidden Panes</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>1-16 Pane Layouts with Drag-Resize</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Proportional Expand/Restore</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Workspace Task Center</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Per-Terminal &amp; Bulk Task Dispatch</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Live PTY Session Dispatch</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Per-Agent/Per-Model Token Tracking</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Persistent Terminal State</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Full-Screen TUI Detection</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Sidecar Lifecycle Management</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>WebSocket Reconnect &amp; Process Sync</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Workspace Persistence</span></li>
+                                                                            </ul>
+                                </details>
                                                     </div>
+
+                        <footer class="proj-card-footer">
+                            <div class="proj-tech" aria-label="Technologies used">
+                                                                    <span class="proj-tech-tag">Tauri v2</span>
+                                                                    <span class="proj-tech-tag">Rust</span>
+                                                                    <span class="proj-tech-tag">React 19</span>
+                                                                    <span class="proj-tech-tag">TypeScript</span>
+                                                                    <span class="proj-tech-tag">Python</span>
+                                                                    <span class="proj-tech-tag">FastAPI</span>
+                                                                    <span class="proj-tech-tag">xterm.js</span>
+                                                                    <span class="proj-tech-tag">WebSockets</span>
+                                                                    <span class="proj-tech-tag">portable-pty</span>
+                                                                    <span class="proj-tech-tag">CSS Grid</span>
+                                                                    <span class="proj-tech-tag">tmux</span>
+                                                            </div>
+
+                                                            <a href="https://github.com/kennethaman0891/task-orchestrator"
+                                   class="proj-action"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="bi bi-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="bi bi-arrow-up-right proj-action-arrow" aria-hidden="true"></i>
+                                </a>
+                                                    </footer>
                     </div>
-                </div>
-                            <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="0">
-                    <div class="project-card h-100">
-                        <div class="project-bar" data-bg-color="#2E9E5A"></div>
-                        <div class="project-body">
-                            <div class="project-category">Local-First AI &amp; Desktop Apps</div>
-                            <h3 class="project-title">VoiceFlow — Offline AI Voice Dictation</h3>
-                            <div class="project-role"><i class="bi bi-person-badge"></i> Systems &amp; Native macOS Engineer</div>
-                            <p class="project-desc">Privacy-first offline AI voice dictation suite powered by on-device Whisper models across a native Swift 6 macOS app and a cross-platform Tauri 2.0 / Rust / WebAssembly desktop client.</p>
+                </article>
+                            <article class="proj-card"
+                         data-proj-group="ai"
+                         data-reveal
+                         data-reveal-delay="70">
+                    <div class="proj-accent-bar" data-bg-color="#2E9E5A"></div>
 
-                            <div class="project-highlights">
-                                                                <ul class="project-results">
-                                                                            <li><i class="bi bi-check2"></i>100% Offline On-Device Whisper Transcription</li>
-                                                                            <li><i class="bi bi-check2"></i>Native macOS App in Swift 6</li>
-                                                                            <li><i class="bi bi-check2"></i>Cross-Platform Tauri 2.0 + Rust Client</li>
-                                                                            <li><i class="bi bi-check2"></i>WebAssembly Inference Support</li>
-                                                                            <li><i class="bi bi-check2"></i>Low-Latency Audio Capture &amp; VAD</li>
-                                                                            <li><i class="bi bi-check2"></i>Global Hotkey &amp; Paste-to-Cursor Workflow</li>
-                                                                    </ul>
-                                                                    <details class="project-more">
-                                        <summary>1 more highlights</summary>
-                                        <ul class="project-results project-results-extra">
-                                                                                            <li><i class="bi bi-check2"></i>Dockerized Build &amp; Verification</li>
-                                                                                    </ul>
-                                    </details>
-                                                            </div>
+                    <div class="proj-card-inner">
+                        <header class="proj-card-top">
+                            <div class="proj-meta-left">
+                                <span class="proj-index" aria-hidden="true">04</span>
+                                <span class="proj-category">Local-First AI &amp; Desktop Apps</span>
+                            </div>
+                            <span class="proj-status is-oss">
+                                <span class="proj-status-dot" aria-hidden="true"></span>
+                                Open Source                            </span>
+                        </header>
 
-                            <div class="project-tech">
-                                                                    <span class="tech-tag">Swift 6</span>
-                                                                    <span class="tech-tag">Rust</span>
-                                                                    <span class="tech-tag">Tauri 2.0</span>
-                                                                    <span class="tech-tag">Whisper</span>
-                                                                    <span class="tech-tag">WebAssembly</span>
-                                                                    <span class="tech-tag">TypeScript</span>
-                                                                    <span class="tech-tag">Docker</span>
-                                                            </div>
+                        <h3 class="proj-title">VoiceFlow — Offline AI Voice Dictation</h3>
 
-                                                            <a href="https://github.com/kennethaman0891/VoiceFlow" class="btn btn-sm project-link"
-                                   target="_blank" rel="noopener noreferrer">
-                                    <i class="bi bi-github"></i> View on GitHub                                </a>
+                        <div class="proj-role">
+                            <i class="bi bi-person-badge" aria-hidden="true"></i>
+                            <span>Systems &amp; Native macOS Engineer</span>
+                        </div>
+
+                        <p class="proj-desc">Privacy-first offline AI voice dictation suite powered by on-device Whisper models across a native Swift 6 macOS app and a cross-platform Tauri 2.0 / Rust / WebAssembly desktop client.</p>
+
+                        <div class="proj-deliverables">
+                            <div class="proj-deliverables-label">Key Deliverables</div>
+                            <ul class="proj-highlights">
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>100% Offline On-Device Whisper Transcription</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Native macOS App in Swift 6</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Cross-Platform Tauri 2.0 + Rust Client</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>WebAssembly Inference Support</span></li>
+                                                            </ul>
+
+                                                            <details class="proj-more">
+                                    <summary>+3 more deliverables</summary>
+                                    <ul class="proj-highlights proj-highlights-extra">
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Low-Latency Audio Capture &amp; VAD</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Global Hotkey &amp; Paste-to-Cursor Workflow</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Dockerized Build &amp; Verification</span></li>
+                                                                            </ul>
+                                </details>
                                                     </div>
+
+                        <footer class="proj-card-footer">
+                            <div class="proj-tech" aria-label="Technologies used">
+                                                                    <span class="proj-tech-tag">Swift 6</span>
+                                                                    <span class="proj-tech-tag">Rust</span>
+                                                                    <span class="proj-tech-tag">Tauri 2.0</span>
+                                                                    <span class="proj-tech-tag">Whisper</span>
+                                                                    <span class="proj-tech-tag">WebAssembly</span>
+                                                                    <span class="proj-tech-tag">TypeScript</span>
+                                                                    <span class="proj-tech-tag">Docker</span>
+                                                            </div>
+
+                                                            <a href="https://github.com/kennethaman0891/VoiceFlow"
+                                   class="proj-action"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="bi bi-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="bi bi-arrow-up-right proj-action-arrow" aria-hidden="true"></i>
+                                </a>
+                                                    </footer>
                     </div>
-                </div>
-                            <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="60">
-                    <div class="project-card h-100">
-                        <div class="project-bar" data-bg-color="#D97A1E"></div>
-                        <div class="project-body">
-                            <div class="project-category">Developer Tooling &amp; AI Automation</div>
-                            <h3 class="project-title">Developer Workflow Orchestrator (DWO)</h3>
-                            <div class="project-role"><i class="bi bi-person-badge"></i> Architect &amp; Full-Stack Systems Builder</div>
-                            <p class="project-desc">Unified developer workspace and multi-session command orchestrator built with Next.js 15, React 19, Tauri 2.0, and Rust, combining embedded xterm.js terminals with containerized workflow automation.</p>
+                </article>
+                            <article class="proj-card"
+                         data-proj-group="ai"
+                         data-reveal
+                         data-reveal-delay="0">
+                    <div class="proj-accent-bar" data-bg-color="#D97A1E"></div>
 
-                            <div class="project-highlights">
-                                                                <ul class="project-results">
-                                                                            <li><i class="bi bi-check2"></i>Next.js 15 + React 19 Control Plane</li>
-                                                                            <li><i class="bi bi-check2"></i>Tauri 2.0 &amp; Rust Native Desktop Shell</li>
-                                                                            <li><i class="bi bi-check2"></i>Embedded xterm.js Terminal Multiplexing</li>
-                                                                            <li><i class="bi bi-check2"></i>Automated Task &amp; Script Pipelines</li>
-                                                                            <li><i class="bi bi-check2"></i>Dockerized Environment Support</li>
-                                                                            <li><i class="bi bi-check2"></i>Workspace State Persistence</li>
-                                                                    </ul>
-                                                            </div>
+                    <div class="proj-card-inner">
+                        <header class="proj-card-top">
+                            <div class="proj-meta-left">
+                                <span class="proj-index" aria-hidden="true">05</span>
+                                <span class="proj-category">Developer Tooling &amp; AI Automation</span>
+                            </div>
+                            <span class="proj-status is-oss">
+                                <span class="proj-status-dot" aria-hidden="true"></span>
+                                Open Source                            </span>
+                        </header>
 
-                            <div class="project-tech">
-                                                                    <span class="tech-tag">TypeScript</span>
-                                                                    <span class="tech-tag">Next.js 15</span>
-                                                                    <span class="tech-tag">React 19</span>
-                                                                    <span class="tech-tag">Tauri 2.0</span>
-                                                                    <span class="tech-tag">Rust</span>
-                                                                    <span class="tech-tag">xterm.js</span>
-                                                                    <span class="tech-tag">Docker</span>
-                                                            </div>
+                        <h3 class="proj-title">Developer Workflow Orchestrator (DWO)</h3>
 
-                                                            <a href="https://github.com/kennethaman0891/developer-workflow-orchestrator" class="btn btn-sm project-link"
-                                   target="_blank" rel="noopener noreferrer">
-                                    <i class="bi bi-github"></i> View on GitHub                                </a>
+                        <div class="proj-role">
+                            <i class="bi bi-person-badge" aria-hidden="true"></i>
+                            <span>Architect &amp; Full-Stack Systems Builder</span>
+                        </div>
+
+                        <p class="proj-desc">Unified developer workspace and multi-session command orchestrator built with Next.js 15, React 19, Tauri 2.0, and Rust, combining embedded xterm.js terminals with containerized workflow automation.</p>
+
+                        <div class="proj-deliverables">
+                            <div class="proj-deliverables-label">Key Deliverables</div>
+                            <ul class="proj-highlights">
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Next.js 15 + React 19 Control Plane</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Tauri 2.0 &amp; Rust Native Desktop Shell</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Embedded xterm.js Terminal Multiplexing</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Automated Task &amp; Script Pipelines</span></li>
+                                                            </ul>
+
+                                                            <details class="proj-more">
+                                    <summary>+2 more deliverables</summary>
+                                    <ul class="proj-highlights proj-highlights-extra">
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Dockerized Environment Support</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Workspace State Persistence</span></li>
+                                                                            </ul>
+                                </details>
                                                     </div>
+
+                        <footer class="proj-card-footer">
+                            <div class="proj-tech" aria-label="Technologies used">
+                                                                    <span class="proj-tech-tag">TypeScript</span>
+                                                                    <span class="proj-tech-tag">Next.js 15</span>
+                                                                    <span class="proj-tech-tag">React 19</span>
+                                                                    <span class="proj-tech-tag">Tauri 2.0</span>
+                                                                    <span class="proj-tech-tag">Rust</span>
+                                                                    <span class="proj-tech-tag">xterm.js</span>
+                                                                    <span class="proj-tech-tag">Docker</span>
+                                                            </div>
+
+                                                            <a href="https://github.com/kennethaman0891/developer-workflow-orchestrator"
+                                   class="proj-action"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="bi bi-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="bi bi-arrow-up-right proj-action-arrow" aria-hidden="true"></i>
+                                </a>
+                                                    </footer>
                     </div>
-                </div>
-                            <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="120">
-                    <div class="project-card h-100">
-                        <div class="project-bar" data-bg-color="#E07A4A"></div>
-                        <div class="project-body">
-                            <div class="project-category">Business Process Automation</div>
-                            <h3 class="project-title">Automation System HCC</h3>
-                            <div class="project-role"><i class="bi bi-person-badge"></i> Full-Stack &amp; Automation Engineer</div>
-                            <p class="project-desc">End-to-end business operations automation platform integrating PHP 8 and MySQL with PhpSpreadsheet reporting, a Node.js WhatsApp Bridge, and Google Drive API synchronization.</p>
+                </article>
+                            <article class="proj-card"
+                         data-proj-group="automation"
+                         data-reveal
+                         data-reveal-delay="70">
+                    <div class="proj-accent-bar" data-bg-color="#E07A4A"></div>
 
-                            <div class="project-highlights">
-                                                                <ul class="project-results">
-                                                                            <li><i class="bi bi-check2"></i>Automated Excel/Spreadsheet Generation (PhpSpreadsheet)</li>
-                                                                            <li><i class="bi bi-check2"></i>Node.js WhatsApp Messaging Bridge</li>
-                                                                            <li><i class="bi bi-check2"></i>Google Drive API Document Sync</li>
-                                                                            <li><i class="bi bi-check2"></i>Role-Based PHP 8 &amp; MySQL Backend</li>
-                                                                            <li><i class="bi bi-check2"></i>Automated Daily Reporting Pipelines</li>
-                                                                            <li><i class="bi bi-check2"></i>XAMPP Local-First Deployment</li>
-                                                                    </ul>
-                                                            </div>
+                    <div class="proj-card-inner">
+                        <header class="proj-card-top">
+                            <div class="proj-meta-left">
+                                <span class="proj-index" aria-hidden="true">06</span>
+                                <span class="proj-category">Business Process Automation</span>
+                            </div>
+                            <span class="proj-status is-oss">
+                                <span class="proj-status-dot" aria-hidden="true"></span>
+                                Open Source                            </span>
+                        </header>
 
-                            <div class="project-tech">
-                                                                    <span class="tech-tag">PHP 8</span>
-                                                                    <span class="tech-tag">MySQL</span>
-                                                                    <span class="tech-tag">Node.js</span>
-                                                                    <span class="tech-tag">PhpSpreadsheet</span>
-                                                                    <span class="tech-tag">WhatsApp Bridge</span>
-                                                                    <span class="tech-tag">Google Drive API</span>
-                                                                    <span class="tech-tag">XAMPP</span>
-                                                            </div>
+                        <h3 class="proj-title">Automation System HCC</h3>
 
-                                                            <a href="https://github.com/kennethaman0891/automation-system-hcc" class="btn btn-sm project-link"
-                                   target="_blank" rel="noopener noreferrer">
-                                    <i class="bi bi-github"></i> View on GitHub                                </a>
+                        <div class="proj-role">
+                            <i class="bi bi-person-badge" aria-hidden="true"></i>
+                            <span>Full-Stack &amp; Automation Engineer</span>
+                        </div>
+
+                        <p class="proj-desc">End-to-end business operations automation platform integrating PHP 8 and MySQL with PhpSpreadsheet reporting, a Node.js WhatsApp Bridge, and Google Drive API synchronization.</p>
+
+                        <div class="proj-deliverables">
+                            <div class="proj-deliverables-label">Key Deliverables</div>
+                            <ul class="proj-highlights">
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Automated Excel/Spreadsheet Generation (PhpSpreadsheet)</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Node.js WhatsApp Messaging Bridge</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Google Drive API Document Sync</span></li>
+                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Role-Based PHP 8 &amp; MySQL Backend</span></li>
+                                                            </ul>
+
+                                                            <details class="proj-more">
+                                    <summary>+2 more deliverables</summary>
+                                    <ul class="proj-highlights proj-highlights-extra">
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>Automated Daily Reporting Pipelines</span></li>
+                                                                                    <li><i class="bi bi-check2" aria-hidden="true"></i><span>XAMPP Local-First Deployment</span></li>
+                                                                            </ul>
+                                </details>
                                                     </div>
+
+                        <footer class="proj-card-footer">
+                            <div class="proj-tech" aria-label="Technologies used">
+                                                                    <span class="proj-tech-tag">PHP 8</span>
+                                                                    <span class="proj-tech-tag">MySQL</span>
+                                                                    <span class="proj-tech-tag">Node.js</span>
+                                                                    <span class="proj-tech-tag">PhpSpreadsheet</span>
+                                                                    <span class="proj-tech-tag">WhatsApp Bridge</span>
+                                                                    <span class="proj-tech-tag">Google Drive API</span>
+                                                                    <span class="proj-tech-tag">XAMPP</span>
+                                                            </div>
+
+                                                            <a href="https://github.com/kennethaman0891/automation-system-hcc"
+                                   class="proj-action"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="bi bi-github" aria-hidden="true"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="bi bi-arrow-up-right proj-action-arrow" aria-hidden="true"></i>
+                                </a>
+                                                    </footer>
                     </div>
-                </div>
+                </article>
                     </div>
     </div>
 </section>
@@ -1866,8 +2085,8 @@
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
 <!-- Site scripts -->
-<script src="assets/js/main.js?v=14" defer></script>
-<script src="assets/js/animations.js?v=11" defer></script>
+<script src="assets/js/main.js?v=15" defer></script>
+<script src="assets/js/animations.js?v=12" defer></script>
 <script src="assets/js/form-config.js?v=1" defer></script>
 <script src="assets/js/contact.js?v=13" defer></script>
 </body>
