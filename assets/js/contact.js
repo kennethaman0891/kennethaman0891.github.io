@@ -106,12 +106,23 @@
             // Static hosting with no form endpoint configured:
             // hand off to the visitor's mail client instead of failing.
             if (isStatic && !config.endpoint) {
-                window.location.href = buildMailtoDraft(formData);
-                showAlert(
-                    alertBox,
-                    'info',
-                    'Opening your email app with the details pre-filled. If nothing opens, email ' + fallbackEmail + ' directly.'
-                );
+                showAlert(alertBox, 'info', 'Online submission is not configured yet. Send the same details by email instead:');
+
+                if (alertBox) {
+                    var draft = document.createElement('p');
+                    draft.className = 'mb-0 mt-2';
+                    var draftLink = document.createElement('a');
+                    draftLink.href = buildMailtoDraft(formData);
+                    draftLink.className = 'alert-link';
+                    draftLink.textContent = 'Open a pre-filled email draft';
+                    draft.appendChild(draftLink);
+                    alertBox.appendChild(draft);
+
+                    var direct = document.createElement('p');
+                    direct.className = 'mb-0 mt-1 small';
+                    direct.textContent = 'Or write to ' + fallbackEmail + ' directly.';
+                    alertBox.appendChild(direct);
+                }
                 return;
             }
 
