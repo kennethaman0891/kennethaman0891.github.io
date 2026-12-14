@@ -287,21 +287,25 @@
             });
         });
 
-        // Philosophy items
-        gsap.from('.philosophy-item', {
-            scrollTrigger: {
-                trigger: '.philosophy-grid',
-                start: 'top 75%',
-            },
-            opacity: 0,
-            x: -30,
-            stagger: {
-                each: 0.15,
-                from: 'start',
-            },
-            duration: 0.7,
-            ease: EASING.cubicOut,
-        });
+        // Philosophy items (explicit end values so [data-reveal] never traps at opacity 0)
+        gsap.fromTo('.philosophy-item',
+            { opacity: 0, x: -30 },
+            {
+                scrollTrigger: {
+                    trigger: '.philosophy-grid',
+                    start: 'top 75%',
+                },
+                opacity: 1,
+                x: 0,
+                stagger: {
+                    each: 0.15,
+                    from: 'start',
+                },
+                duration: 0.7,
+                ease: EASING.cubicOut,
+                clearProps: 'transform,opacity',
+            }
+        );
 
         // Why cards
         gsap.from('.why-card', {
@@ -566,13 +570,12 @@
             });
         });
 
-        // Form input focus effects
+        // Form input focus effects (let CSS handle focus/validation rings cleanly)
         document.querySelectorAll('.contact-input').forEach(input => {
             input.addEventListener('focus', () => {
                 gsap.to(input, {
                     scale: 1.01,
-                    boxShadow: '0 0 0 3px rgba(109, 94, 241, 0.2)',
-                    duration: 0.3,
+                    duration: 0.25,
                     ease: EASING.easeOut,
                 });
             });
@@ -580,9 +583,9 @@
             input.addEventListener('blur', () => {
                 gsap.to(input, {
                     scale: 1,
-                    boxShadow: 'none',
-                    duration: 0.3,
+                    duration: 0.25,
                     ease: EASING.easeOut,
+                    clearProps: 'transform',
                 });
             });
         });

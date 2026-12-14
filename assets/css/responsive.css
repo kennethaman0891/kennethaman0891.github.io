@@ -332,14 +332,14 @@
 
     :root:not([data-theme="light"]) .site-header .navbar-collapse .nav-link:hover,
     :root:not([data-theme="light"]) .site-header .navbar-collapse .nav-link.active {
-        color: var(--accent-2) !important;
-        background: rgba(109, 94, 241, 0.12);
+        color: var(--accent-text) !important;
+        background: var(--accent-tint-md);
     }
 
     :root:not([data-theme="light"]) .theme-toggle:hover {
-        background: rgba(109, 94, 241, 0.2);
-        border-color: rgba(109, 94, 241, 0.5);
-        color: var(--accent-2);
+        background: var(--accent-tint-md);
+        border-color: var(--accent-border-strong);
+        color: var(--accent-text);
     }
 }
 
@@ -349,12 +349,12 @@
 
 [data-theme="dark"] .site-header .navbar-collapse .nav-link:hover,
 [data-theme="dark"] .site-header .navbar-collapse .nav-link.active {
-    color: var(--accent-2) !important;
-    background: rgba(109, 94, 241, 0.12);
+    color: var(--accent-text) !important;
+    background: var(--accent-tint-md);
 }
 
 [data-theme="dark"] .theme-toggle:hover {
-    background: rgba(109, 94, 241, 0.2);
-    border-color: rgba(109, 94, 241, 0.5);
-    color: var(--accent-2);
+    background: var(--accent-tint-md);
+    border-color: var(--accent-border-strong);
+    color: var(--accent-text);
 }
