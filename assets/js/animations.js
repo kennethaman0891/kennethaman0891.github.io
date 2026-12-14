@@ -78,42 +78,42 @@
 
         tl.from('.hero-title', {
             opacity: 0,
-            y: 26,
-            duration: 0.85,
+            y: 20,
+            duration: 0.55,
         });
 
         tl.from('.hero-role-pill', {
             opacity: 0,
-            y: 12,
-            stagger: 0.08,
-            duration: 0.5,
-        }, '-=0.45');
+            y: 10,
+            stagger: 0.05,
+            duration: 0.35,
+        }, '-=0.35');
 
         tl.from('.hero-subtitle', {
             opacity: 0,
-            y: 18,
-            duration: 0.7,
-        }, '-=0.35');
+            y: 14,
+            duration: 0.45,
+        }, '-=0.25');
 
         tl.from('.hero-actions-wrap', {
             opacity: 0,
-            y: 18,
-            duration: 0.65,
-        }, '-=0.4');
+            y: 14,
+            duration: 0.45,
+        }, '-=0.3');
 
         tl.from('.hero-metric', {
             opacity: 0,
-            y: 14,
-            stagger: 0.08,
-            duration: 0.55,
-        }, '-=0.35');
+            y: 10,
+            stagger: 0.05,
+            duration: 0.4,
+        }, '-=0.25');
 
         tl.from('.hero-visual', {
             opacity: 0,
-            y: 28,
+            y: 20,
             scale: 0.98,
-            duration: 0.85,
-        }, '-=0.75');
+            duration: 0.55,
+        }, '-=0.5');
 
         // Ambient grid parallax
         gsap.to('.grid-overlay', {
@@ -144,46 +144,56 @@
     // 4. SECTION REVEAL ANIMATIONS (Fade-in/out principle)
     // =========================================================
     function initSectionReveals() {
-        // Section headings with enhanced animation (main.js handles [data-reveal] visibility)
+        // Section headings: use immediateRender: false and start: 'top 95%'
+        // so headings never get pinned at opacity: 0 on scroll or anchor jumps.
         document.querySelectorAll('.section-head').forEach(head => {
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: head,
-                    start: 'top 80%',
-                }
+                    start: 'top 95%',
+                    once: true,
+                },
+                defaults: { clearProps: 'transform,opacity' }
             });
 
-            // fromTo() with explicit end values: .from() would capture the
-            // element's current opacity as its end value, and at init time
-            // [data-reveal] elements are still at opacity 0 (no .in-view yet),
-            // which pinned every section heading at opacity 0 forever.
-            tl.fromTo(head.querySelector('.eyebrow'),
-                { opacity: 0, y: 15 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.6,
-                    ease: EASING.easeOut,
-                });
+            const eyebrow = head.querySelector('.eyebrow');
+            const title = head.querySelector('.section-title');
+            const lead = head.querySelector('.section-lead');
 
-            tl.fromTo(head.querySelector('.section-title'),
-                { opacity: 0, y: 20 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.8,
-                    ease: EASING.cubicOut,
-                }, '-=0.3');
-
-            if (head.querySelector('.section-lead')) {
-                tl.fromTo(head.querySelector('.section-lead'),
-                    { opacity: 0, y: 15 },
+            if (eyebrow) {
+                tl.fromTo(eyebrow,
+                    { opacity: 0, y: 12 },
                     {
                         opacity: 1,
                         y: 0,
-                        duration: 0.6,
+                        duration: 0.4,
                         ease: EASING.easeOut,
-                    }, '-=0.4');
+                        immediateRender: false,
+                    });
+            }
+
+            if (title) {
+                tl.fromTo(title,
+                    { opacity: 0, y: 16 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.5,
+                        ease: EASING.cubicOut,
+                        immediateRender: false,
+                    }, eyebrow ? '-=0.25' : 0);
+            }
+
+            if (lead) {
+                tl.fromTo(lead,
+                    { opacity: 0, y: 12 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.4,
+                        ease: EASING.easeOut,
+                        immediateRender: false,
+                    }, '-=0.3');
             }
         });
     }
@@ -196,53 +206,60 @@
         gsap.from('.projects .project-card', {
             scrollTrigger: {
                 trigger: '.projects .row',
-                start: 'top 75%',
+                start: 'top 95%',
+                once: true,
             },
             opacity: 0,
-            y: 40,
+            y: 24,
             stagger: {
-                each: 0.15,
+                each: 0.08,
                 from: 'start',
             },
-            duration: 0.8,
+            duration: 0.5,
             ease: EASING.cubicOut,
+            immediateRender: false,
+            clearProps: 'transform,opacity',
         });
 
         // Skill cards stagger
         gsap.from('.expertise-block', {
             scrollTrigger: {
                 trigger: '.expertise-scroll-track',
-                start: 'top 75%',
+                start: 'top 95%',
+                once: true,
             },
             opacity: 0,
-            y: 30,
-            scale: 0.95,
+            y: 20,
+            scale: 0.97,
             stagger: {
-                each: 0.12,
-                from: 'center',
+                each: 0.06,
+                from: 'start',
             },
-            duration: 0.7,
-            ease: EASING.back,
+            duration: 0.45,
+            ease: EASING.cubicOut,
+            immediateRender: false,
+            clearProps: 'transform,opacity',
         });
 
-        // Service cards stagger — explicit end values so the tween can never
-        // capture the pre-reveal (opacity 0) state as its destination.
+        // Service cards stagger — immediateRender: false + clearProps so cards never stay hidden
         gsap.fromTo('.wid-card',
-            { opacity: 0, y: 40, rotateX: 5 },
+            { opacity: 0, y: 24 },
             {
                 scrollTrigger: {
                     trigger: '#what-i-do .wid-grid',
-                    start: 'top 75%',
+                    start: 'top 95%',
+                    once: true,
                 },
                 opacity: 1,
                 y: 0,
-                rotateX: 0,
                 stagger: {
-                    each: 0.15,
+                    each: 0.05,
                     from: 'start',
                 },
-                duration: 0.8,
+                duration: 0.45,
                 ease: EASING.cubicOut,
+                immediateRender: false,
+                clearProps: 'transform,opacity',
             }
         );
 
@@ -253,16 +270,19 @@
             gsap.from(tags, {
                 scrollTrigger: {
                     trigger: group,
-                    start: 'top 88%',
+                    start: 'top 96%',
+                    once: true,
                 },
                 opacity: 0,
-                scale: 0.85,
+                scale: 0.9,
                 stagger: {
-                    each: 0.04,
+                    each: 0.02,
                     from: 'start',
                 },
-                duration: 0.45,
-                ease: EASING.back,
+                duration: 0.3,
+                ease: EASING.easeOut,
+                immediateRender: false,
+                clearProps: 'transform,opacity',
             });
         });
 
@@ -273,36 +293,40 @@
             gsap.from(tags, {
                 scrollTrigger: {
                     trigger: group,
-                    start: 'top 88%',
+                    start: 'top 96%',
+                    once: true,
                 },
                 opacity: 0,
-                x: -10,
+                x: -8,
                 stagger: {
-                    each: 0.03,
+                    each: 0.02,
                     from: 'start',
                 },
-                duration: 0.35,
+                duration: 0.3,
                 ease: EASING.easeOut,
                 immediateRender: false,
+                clearProps: 'transform,opacity',
             });
         });
 
-        // Philosophy items (explicit end values so [data-reveal] never traps at opacity 0)
+        // Philosophy items
         gsap.fromTo('.philosophy-item',
-            { opacity: 0, x: -30 },
+            { opacity: 0, x: -20 },
             {
                 scrollTrigger: {
                     trigger: '.philosophy-grid',
-                    start: 'top 75%',
+                    start: 'top 95%',
+                    once: true,
                 },
                 opacity: 1,
                 x: 0,
                 stagger: {
-                    each: 0.15,
+                    each: 0.06,
                     from: 'start',
                 },
-                duration: 0.7,
+                duration: 0.45,
                 ease: EASING.cubicOut,
+                immediateRender: false,
                 clearProps: 'transform,opacity',
             }
         );
@@ -311,50 +335,58 @@
         gsap.from('.why-card', {
             scrollTrigger: {
                 trigger: '.why-me .row',
-                start: 'top 75%',
+                start: 'top 95%',
+                once: true,
             },
             opacity: 0,
-            y: 30,
-            scale: 0.9,
+            y: 20,
+            scale: 0.95,
             stagger: {
-                each: 0.12,
-                from: 'center',
+                each: 0.06,
+                from: 'start',
             },
-            duration: 0.6,
-            ease: EASING.back,
+            duration: 0.45,
+            ease: EASING.cubicOut,
+            immediateRender: false,
+            clearProps: 'transform,opacity',
         });
 
         // Mission/Vision cards
         gsap.from('.mv-card', {
             scrollTrigger: {
                 trigger: '.about .row.mt-5',
-                start: 'top 80%',
+                start: 'top 95%',
+                once: true,
             },
             opacity: 0,
-            y: 40,
-            rotateY: 5,
+            y: 24,
             stagger: {
-                each: 0.2,
+                each: 0.1,
                 from: 'start',
             },
-            duration: 0.8,
+            duration: 0.5,
             ease: EASING.cubicOut,
+            immediateRender: false,
+            clearProps: 'transform,opacity',
         });
 
         // Fact items
         gsap.from('.fact-item', {
             scrollTrigger: {
                 trigger: '.facts-list',
-                start: 'top 80%',
+                start: 'top 95%',
+                once: true,
             },
             opacity: 0,
-            x: 20,
+            x: 14,
             stagger: {
-                each: 0.1,
+                each: 0.05,
                 from: 'start',
             },
-            duration: 0.6,
+            duration: 0.4,
             ease: EASING.easeOut,
+            immediateRender: false,
+            clearProps: 'transform,opacity',
         });
     }
 
@@ -606,27 +638,33 @@
         gsap.from('.footer-main > div', {
             scrollTrigger: {
                 trigger: '.site-footer',
-                start: 'top 85%',
+                start: 'top 95%',
+                once: true,
             },
             opacity: 0,
-            y: 30,
+            y: 20,
             stagger: {
-                each: 0.15,
+                each: 0.08,
                 from: 'start',
             },
-            duration: 0.7,
+            duration: 0.5,
             ease: EASING.cubicOut,
+            immediateRender: false,
+            clearProps: 'transform,opacity',
         });
 
         // Footer bottom
         gsap.from('.footer-bottom', {
             scrollTrigger: {
                 trigger: '.footer-bottom',
-                start: 'top 95%',
+                start: 'top 98%',
+                once: true,
             },
             opacity: 0,
-            duration: 0.8,
+            duration: 0.5,
             ease: EASING.easeOut,
+            immediateRender: false,
+            clearProps: 'opacity',
         });
     }
 
@@ -634,42 +672,36 @@
     // 14. LOADING ANIMATION
     // =========================================================
     function initLoadingAnimation() {
-        // Smooth page load
-        gsap.from('body', {
-            opacity: 0,
-            duration: 0.5,
-            ease: 'power2.out',
-        });
+        // Keep body immediately visible (no flash/blank on slow load)
     }
 
     // =========================================================
     // 15. FAILSAFE — reveal anything stuck hidden
-    //    If a ScrollTrigger never fires (layout shift, resize,
-    //    horizontal container), els stay at opacity 0 forever.
-    //    Force them visible once they've scrolled past their
-    //    trigger zone.
+    //    Force any element inside or above the viewport visible
+    //    if a ScrollTrigger hasn't completed.
     // =========================================================
     function initStuckRevealFailsafe() {
         const selector = [
+            '.eyebrow', '.section-title', '.section-lead',
             '.expertise-tag', '.tech-tag', '.fact-item', '.philosophy-item',
             '.why-card', '.mv-card', '.project-card', '.wid-card',
             '.expertise-block', '.footer-main > div', '.footer-bottom',
         ].join(', ');
 
         const fix = () => {
-            const scrollY = window.scrollY || window.pageYOffset;
+            const vh = window.innerHeight || 900;
             document.querySelectorAll(selector).forEach((el) => {
-                const top = el.getBoundingClientRect().top + scrollY;
-                // Element has scrolled well past the viewport top, so its
-                // trigger zone ('top 85%' etc.) has definitely fired.
-                if (top < scrollY - 100 && parseFloat(getComputedStyle(el).opacity) < 1) {
-                    gsap.set(el, { opacity: 1, x: 0, y: 0, scale: 1 });
+                const rect = el.getBoundingClientRect();
+                if (rect.top < vh * 0.95 && parseFloat(getComputedStyle(el).opacity) < 1) {
+                    gsap.set(el, { clearProps: 'transform,opacity' });
+                    el.classList.add('in-view');
                 }
             });
         };
 
         window.addEventListener('scroll', () => requestAnimationFrame(fix), { passive: true });
-        window.setTimeout(fix, 4000); // also self-heal after load even without scroll
+        window.addEventListener('hashchange', () => setTimeout(fix, 150));
+        window.setTimeout(fix, 1500);
     }
 
     // =========================================================
