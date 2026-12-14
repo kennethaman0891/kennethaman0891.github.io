@@ -87,8 +87,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
 
     <!-- Site styles -->
-    <link href="assets/css/style.css?v=31" rel="stylesheet">
-    <link href="assets/css/responsive.css?v=20" rel="stylesheet">
+    <link href="assets/css/style.css?v=32" rel="stylesheet">
+    <link href="assets/css/responsive.css?v=21" rel="stylesheet">
 
     <!-- GSAP Animation Library (with SRI) -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
@@ -1467,266 +1467,407 @@
 </section>
 <section id="skills" class="section skills">
     <div class="container">
-        <div class="section-head text-center">    <span class="eyebrow" data-reveal data-reveal-delay="60">Expertise</span>    <h2 class="section-title mx-auto" data-reveal data-reveal-delay="60">Skills &amp; Technologies</h2>    <p class="section-lead mx-auto" data-reveal data-reveal-delay="120">The tools and technologies I use to plan, build, and ship reliable software.</p></div>
-        <!-- Core Technologies panel -->
-        <div class="core-panel" data-reveal>
-            <div class="core-panel-header">
-                <div class="core-panel-brand">
-                    <div class="core-panel-icon"><i class="bi bi-stack"></i></div>
+        
+        <!-- Split Editorial Header -->
+        <div class="section-head skills-head">
+            <div class="skills-head-main">
+                <span class="eyebrow" data-reveal>Expertise</span>
+                <h2 class="section-title" data-reveal data-reveal-delay="60">
+                    Skills &amp; Technologies
+                </h2>
+            </div>
+            <div class="skills-head-aside" data-reveal data-reveal-delay="120">
+                <p class="section-lead">
+                    The languages, frameworks, AI runtimes, and systems tooling I use to architect, automate, and ship production software.
+                </p>
+                <ul class="skills-stats" aria-label="Skills overview">
+                    <li class="skills-stat">
+                        <strong>5</strong>
+                        <span>Core Domains</span>
+                    </li>
+                    <li class="skills-stat">
+                        <strong>41+</strong>
+                        <span>Technologies</span>
+                    </li>
+                    <li class="skills-stat">
+                        <strong>14</strong>
+                        <span>Daily Tools</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tier 1: Core Working Stack (Balanced 6-column Bento) -->
+        <div class="skills-panel" data-reveal>
+            <div class="skills-panel-head">
+                <div class="skills-panel-brand">
+                    <span class="skills-panel-icon" aria-hidden="true"><i class="bi bi-stack"></i></span>
                     <div>
-                        <h3 class="core-panel-title">Core Technologies</h3>
-                        <p class="core-panel-sub">My primary working stack</p>
+                        <h3 class="skills-panel-title">Core Working Stack</h3>
+                        <p class="skills-panel-sub">Production languages, frameworks, AI runtimes &amp; systems primitives</p>
                     </div>
                 </div>
-                <span class="core-panel-badge">5 Core Domains</span>
+                <span class="skills-panel-badge">5 Domains</span>
             </div>
 
-            <div class="row g-3 g-lg-4 core-panel-grid">
-                                    <div class="col-md-6 col-lg-3" data-reveal data-reveal-delay="0">
-                        <div class="core-group">
-                            <div class="core-group-head">
-                                <div class="core-group-title">
-                                    <span class="core-group-icon"><i class="bi bi-code-slash"></i></span>
-                                    <span>Languages</span>
-                                </div>
-                                <span class="core-group-count">9</span>
+            <div class="skills-domain-grid">
+                                    <article class="skills-domain-card"
+                             data-reveal
+                             data-reveal-delay="0">
+                        <header class="skills-domain-head">
+                            <div class="skills-domain-title">
+                                <span class="skills-domain-icon" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
+                                <h4>Languages</h4>
                             </div>
-                            <div class="core-group-tags">
-                                                                    <span class="core-tag">Python</span>
-                                                                    <span class="core-tag">PHP</span>
-                                                                    <span class="core-tag">Swift 6</span>
-                                                                    <span class="core-tag">TypeScript</span>
-                                                                    <span class="core-tag">JavaScript</span>
-                                                                    <span class="core-tag">Rust</span>
-                                                                    <span class="core-tag">SQL</span>
-                                                                    <span class="core-tag">HTML5</span>
-                                                                    <span class="core-tag">CSS3</span>
-                                                            </div>
-                        </div>
-                    </div>
-                                    <div class="col-md-6 col-lg-3" data-reveal data-reveal-delay="60">
-                        <div class="core-group">
-                            <div class="core-group-head">
-                                <div class="core-group-title">
-                                    <span class="core-group-icon"><i class="bi bi-boxes"></i></span>
-                                    <span>Frameworks</span>
-                                </div>
-                                <span class="core-group-count">9</span>
+                            <span class="skills-domain-count">9</span>
+                        </header>
+                        <div class="skills-domain-tags">
+                                                            <span class="skills-tag">Python</span>
+                                                            <span class="skills-tag">PHP</span>
+                                                            <span class="skills-tag">Swift 6</span>
+                                                            <span class="skills-tag">TypeScript</span>
+                                                            <span class="skills-tag">JavaScript</span>
+                                                            <span class="skills-tag">Rust</span>
+                                                            <span class="skills-tag">SQL</span>
+                                                            <span class="skills-tag">HTML5</span>
+                                                            <span class="skills-tag">CSS3</span>
+                                                    </div>
+                    </article>
+                                    <article class="skills-domain-card"
+                             data-reveal
+                             data-reveal-delay="60">
+                        <header class="skills-domain-head">
+                            <div class="skills-domain-title">
+                                <span class="skills-domain-icon" aria-hidden="true"><i class="bi bi-boxes"></i></span>
+                                <h4>Frameworks</h4>
                             </div>
-                            <div class="core-group-tags">
-                                                                    <span class="core-tag">Next.js 15</span>
-                                                                    <span class="core-tag">React 19</span>
-                                                                    <span class="core-tag">Django</span>
-                                                                    <span class="core-tag">FastAPI</span>
-                                                                    <span class="core-tag">Tauri v2</span>
-                                                                    <span class="core-tag">Node.js</span>
-                                                                    <span class="core-tag">PhpSpreadsheet</span>
-                                                                    <span class="core-tag">Bootstrap</span>
-                                                                    <span class="core-tag">xterm.js</span>
-                                                            </div>
-                        </div>
-                    </div>
-                                    <div class="col-md-6 col-lg-3" data-reveal data-reveal-delay="120">
-                        <div class="core-group">
-                            <div class="core-group-head">
-                                <div class="core-group-title">
-                                    <span class="core-group-icon"><i class="bi bi-database"></i></span>
-                                    <span>Databases</span>
-                                </div>
-                                <span class="core-group-count">2</span>
+                            <span class="skills-domain-count">9</span>
+                        </header>
+                        <div class="skills-domain-tags">
+                                                            <span class="skills-tag">Next.js 15</span>
+                                                            <span class="skills-tag">React 19</span>
+                                                            <span class="skills-tag">Django</span>
+                                                            <span class="skills-tag">FastAPI</span>
+                                                            <span class="skills-tag">Tauri v2</span>
+                                                            <span class="skills-tag">Node.js</span>
+                                                            <span class="skills-tag">PhpSpreadsheet</span>
+                                                            <span class="skills-tag">Bootstrap</span>
+                                                            <span class="skills-tag">xterm.js</span>
+                                                    </div>
+                    </article>
+                                    <article class="skills-domain-card"
+                             data-reveal
+                             data-reveal-delay="120">
+                        <header class="skills-domain-head">
+                            <div class="skills-domain-title">
+                                <span class="skills-domain-icon" aria-hidden="true"><i class="bi bi-database"></i></span>
+                                <h4>Databases</h4>
                             </div>
-                            <div class="core-group-tags">
-                                                                    <span class="core-tag">MySQL</span>
-                                                                    <span class="core-tag">SQLite</span>
-                                                            </div>
-                        </div>
-                    </div>
-                                    <div class="col-md-6 col-lg-3" data-reveal data-reveal-delay="180">
-                        <div class="core-group">
-                            <div class="core-group-head">
-                                <div class="core-group-title">
-                                    <span class="core-group-icon"><i class="bi bi-robot"></i></span>
-                                    <span>AI &amp; Automation</span>
-                                </div>
-                                <span class="core-group-count">9</span>
+                            <span class="skills-domain-count">2</span>
+                        </header>
+                        <div class="skills-domain-tags">
+                                                            <span class="skills-tag">MySQL</span>
+                                                            <span class="skills-tag">SQLite</span>
+                                                    </div>
+                    </article>
+                                    <article class="skills-domain-card is-wide"
+                             data-reveal
+                             data-reveal-delay="0">
+                        <header class="skills-domain-head">
+                            <div class="skills-domain-title">
+                                <span class="skills-domain-icon" aria-hidden="true"><i class="bi bi-robot"></i></span>
+                                <h4>AI &amp; Automation</h4>
                             </div>
-                            <div class="core-group-tags">
-                                                                    <span class="core-tag">Multi-Agent Systems</span>
-                                                                    <span class="core-tag">AI Agent Orchestration</span>
-                                                                    <span class="core-tag">Local LLMs (Ollama)</span>
-                                                                    <span class="core-tag">On-Device Whisper</span>
-                                                                    <span class="core-tag">WhatsApp &amp; Drive Bridges</span>
-                                                                    <span class="core-tag">Workflow Automation</span>
-                                                                    <span class="core-tag">Process Orchestration</span>
-                                                                    <span class="core-tag">Task Routing</span>
-                                                                    <span class="core-tag">Token Governance</span>
-                                                            </div>
-                        </div>
-                    </div>
-                                    <div class="col-md-6 col-lg-3" data-reveal data-reveal-delay="0">
-                        <div class="core-group">
-                            <div class="core-group-head">
-                                <div class="core-group-title">
-                                    <span class="core-group-icon"><i class="bi bi-cpu"></i></span>
-                                    <span>Systems</span>
-                                </div>
-                                <span class="core-group-count">12</span>
+                            <span class="skills-domain-count">9</span>
+                        </header>
+                        <div class="skills-domain-tags">
+                                                            <span class="skills-tag">Multi-Agent Systems</span>
+                                                            <span class="skills-tag">AI Agent Orchestration</span>
+                                                            <span class="skills-tag">Local LLMs (Ollama)</span>
+                                                            <span class="skills-tag">On-Device Whisper</span>
+                                                            <span class="skills-tag">WhatsApp &amp; Drive Bridges</span>
+                                                            <span class="skills-tag">Workflow Automation</span>
+                                                            <span class="skills-tag">Process Orchestration</span>
+                                                            <span class="skills-tag">Task Routing</span>
+                                                            <span class="skills-tag">Token Governance</span>
+                                                    </div>
+                    </article>
+                                    <article class="skills-domain-card is-wide"
+                             data-reveal
+                             data-reveal-delay="60">
+                        <header class="skills-domain-head">
+                            <div class="skills-domain-title">
+                                <span class="skills-domain-icon" aria-hidden="true"><i class="bi bi-cpu"></i></span>
+                                <h4>Systems</h4>
                             </div>
-                            <div class="core-group-tags">
-                                                                    <span class="core-tag">Docker</span>
-                                                                    <span class="core-tag">macOS Native</span>
-                                                                    <span class="core-tag">WebAssembly</span>
-                                                                    <span class="core-tag">JWT Auth</span>
-                                                                    <span class="core-tag">WebSockets</span>
-                                                                    <span class="core-tag">Binary IPC</span>
-                                                                    <span class="core-tag">PTY Sessions</span>
-                                                                    <span class="core-tag">portable-pty</span>
-                                                                    <span class="core-tag">Concurrency</span>
-                                                                    <span class="core-tag">Backpressure</span>
-                                                                    <span class="core-tag">Process Management</span>
-                                                                    <span class="core-tag">CSS Grid</span>
-                                                            </div>
-                        </div>
-                    </div>
+                            <span class="skills-domain-count">12</span>
+                        </header>
+                        <div class="skills-domain-tags">
+                                                            <span class="skills-tag">Docker</span>
+                                                            <span class="skills-tag">macOS Native</span>
+                                                            <span class="skills-tag">WebAssembly</span>
+                                                            <span class="skills-tag">JWT Auth</span>
+                                                            <span class="skills-tag">WebSockets</span>
+                                                            <span class="skills-tag">Binary IPC</span>
+                                                            <span class="skills-tag">PTY Sessions</span>
+                                                            <span class="skills-tag">portable-pty</span>
+                                                            <span class="skills-tag">Concurrency</span>
+                                                            <span class="skills-tag">Backpressure</span>
+                                                            <span class="skills-tag">Process Management</span>
+                                                            <span class="skills-tag">CSS Grid</span>
+                                                    </div>
+                    </article>
                             </div>
         </div>
 
-        <!-- Development Expertise — horizontal scroll strip -->
-        <div class="expertise-scroll-wrap" data-reveal>
-            <div class="expertise-scroll-hint">
-                <i class="bi bi-arrows"></i> scroll to explore <i class="bi bi-chevron-right"></i>
+        <!-- Tier 2: Engineering Capabilities Matrix with Filter -->
+        <div class="skills-caps-wrap" data-reveal>
+            <div class="skills-caps-toolbar">
+                <div>
+                    <h3 class="skills-sub-title">Engineering Capabilities</h3>
+                    <p class="skills-sub-desc">Filter by discipline to inspect specific implementation areas</p>
+                </div>
+                <div class="skills-filters" role="group" aria-label="Filter engineering capabilities">
+                    <button type="button" class="skills-filter-btn is-active" data-skill-filter="all" aria-pressed="true">
+                        All (5)
+                    </button>
+                                            <button type="button"
+                                class="skills-filter-btn"
+                                data-skill-filter="frontend"
+                                aria-pressed="false">
+                            Frontend                        </button>
+                                            <button type="button"
+                                class="skills-filter-btn"
+                                data-skill-filter="backend"
+                                aria-pressed="false">
+                            Backend                        </button>
+                                            <button type="button"
+                                class="skills-filter-btn"
+                                data-skill-filter="ai-automation"
+                                aria-pressed="false">
+                            AI &amp; Automation                        </button>
+                                            <button type="button"
+                                class="skills-filter-btn"
+                                data-skill-filter="systems"
+                                aria-pressed="false">
+                            Systems                        </button>
+                                            <button type="button"
+                                class="skills-filter-btn"
+                                data-skill-filter="development"
+                                aria-pressed="false">
+                            Development                        </button>
+                                    </div>
             </div>
-            <div class="expertise-scroll-track" id="expertiseScroll" tabindex="0" aria-label="Development expertise — scroll horizontally">
-                                    <div class="expertise-block">
-                        <h3 class="expertise-block-title">
-                            <span class="expertise-block-icon"><i class="bi bi-window-sidebar"></i></span>
-                            Frontend                        </h3>
-                        <div class="expertise-block-tags">
-                                                            <span class="expertise-tag">HTML5</span>
-                                                            <span class="expertise-tag">CSS3</span>
-                                                            <span class="expertise-tag">JavaScript</span>
-                                                            <span class="expertise-tag">TypeScript</span>
-                                                            <span class="expertise-tag">React 19</span>
-                                                            <span class="expertise-tag">Next.js 15</span>
-                                                            <span class="expertise-tag">WebAssembly</span>
-                                                            <span class="expertise-tag">Bootstrap</span>
-                                                            <span class="expertise-tag">Responsive Design</span>
-                                                            <span class="expertise-tag">CSS Grid</span>
-                                                            <span class="expertise-tag">UI Optimization</span>
+
+            <div class="skills-caps-grid" id="skillsCapsGrid">
+                                    <article class="skills-cap-card"
+                             data-skill-group="frontend"
+                             data-reveal
+                             data-reveal-delay="0">
+                        <header class="skills-cap-head">
+                            <span class="skills-cap-icon" aria-hidden="true"><i class="bi bi-window-sidebar"></i></span>
+                            <div class="skills-cap-meta">
+                                <h4 class="skills-cap-title">Frontend</h4>
+                                <span class="skills-cap-count">11 capabilities</span>
+                            </div>
+                        </header>
+                        <div class="skills-cap-tags">
+                                                            <span class="skills-cap-tag">HTML5</span>
+                                                            <span class="skills-cap-tag">CSS3</span>
+                                                            <span class="skills-cap-tag">JavaScript</span>
+                                                            <span class="skills-cap-tag">TypeScript</span>
+                                                            <span class="skills-cap-tag">React 19</span>
+                                                            <span class="skills-cap-tag">Next.js 15</span>
+                                                            <span class="skills-cap-tag">WebAssembly</span>
+                                                            <span class="skills-cap-tag">Bootstrap</span>
+                                                            <span class="skills-cap-tag">Responsive Design</span>
+                                                            <span class="skills-cap-tag">CSS Grid</span>
+                                                            <span class="skills-cap-tag">UI Optimization</span>
                                                     </div>
-                    </div>
-                                    <div class="expertise-block">
-                        <h3 class="expertise-block-title">
-                            <span class="expertise-block-icon"><i class="bi bi-server"></i></span>
-                            Backend                        </h3>
-                        <div class="expertise-block-tags">
-                                                            <span class="expertise-tag">PHP</span>
-                                                            <span class="expertise-tag">Python</span>
-                                                            <span class="expertise-tag">Node.js</span>
-                                                            <span class="expertise-tag">Django</span>
-                                                            <span class="expertise-tag">FastAPI</span>
-                                                            <span class="expertise-tag">REST APIs</span>
-                                                            <span class="expertise-tag">JWT Auth</span>
-                                                            <span class="expertise-tag">PhpSpreadsheet</span>
-                                                            <span class="expertise-tag">SQL</span>
-                                                            <span class="expertise-tag">MySQL</span>
-                                                            <span class="expertise-tag">SQLite</span>
+                    </article>
+                                    <article class="skills-cap-card"
+                             data-skill-group="backend"
+                             data-reveal
+                             data-reveal-delay="50">
+                        <header class="skills-cap-head">
+                            <span class="skills-cap-icon" aria-hidden="true"><i class="bi bi-server"></i></span>
+                            <div class="skills-cap-meta">
+                                <h4 class="skills-cap-title">Backend</h4>
+                                <span class="skills-cap-count">11 capabilities</span>
+                            </div>
+                        </header>
+                        <div class="skills-cap-tags">
+                                                            <span class="skills-cap-tag">PHP</span>
+                                                            <span class="skills-cap-tag">Python</span>
+                                                            <span class="skills-cap-tag">Node.js</span>
+                                                            <span class="skills-cap-tag">Django</span>
+                                                            <span class="skills-cap-tag">FastAPI</span>
+                                                            <span class="skills-cap-tag">REST APIs</span>
+                                                            <span class="skills-cap-tag">JWT Auth</span>
+                                                            <span class="skills-cap-tag">PhpSpreadsheet</span>
+                                                            <span class="skills-cap-tag">SQL</span>
+                                                            <span class="skills-cap-tag">MySQL</span>
+                                                            <span class="skills-cap-tag">SQLite</span>
                                                     </div>
-                    </div>
-                                    <div class="expertise-block">
-                        <h3 class="expertise-block-title">
-                            <span class="expertise-block-icon"><i class="bi bi-robot"></i></span>
-                            AI &amp; Automation                        </h3>
-                        <div class="expertise-block-tags">
-                                                            <span class="expertise-tag">Multi-Agent Systems</span>
-                                                            <span class="expertise-tag">AI Agent Orchestration</span>
-                                                            <span class="expertise-tag">Local LLMs (Ollama)</span>
-                                                            <span class="expertise-tag">On-Device Whisper</span>
-                                                            <span class="expertise-tag">WhatsApp &amp; Drive Bridges</span>
-                                                            <span class="expertise-tag">Workflow Automation</span>
-                                                            <span class="expertise-tag">Process Orchestration</span>
-                                                            <span class="expertise-tag">Task Routing</span>
-                                                            <span class="expertise-tag">Token Governance</span>
+                    </article>
+                                    <article class="skills-cap-card"
+                             data-skill-group="ai-automation"
+                             data-reveal
+                             data-reveal-delay="100">
+                        <header class="skills-cap-head">
+                            <span class="skills-cap-icon" aria-hidden="true"><i class="bi bi-robot"></i></span>
+                            <div class="skills-cap-meta">
+                                <h4 class="skills-cap-title">AI &amp; Automation</h4>
+                                <span class="skills-cap-count">9 capabilities</span>
+                            </div>
+                        </header>
+                        <div class="skills-cap-tags">
+                                                            <span class="skills-cap-tag">Multi-Agent Systems</span>
+                                                            <span class="skills-cap-tag">AI Agent Orchestration</span>
+                                                            <span class="skills-cap-tag">Local LLMs (Ollama)</span>
+                                                            <span class="skills-cap-tag">On-Device Whisper</span>
+                                                            <span class="skills-cap-tag">WhatsApp &amp; Drive Bridges</span>
+                                                            <span class="skills-cap-tag">Workflow Automation</span>
+                                                            <span class="skills-cap-tag">Process Orchestration</span>
+                                                            <span class="skills-cap-tag">Task Routing</span>
+                                                            <span class="skills-cap-tag">Token Governance</span>
                                                     </div>
-                    </div>
-                                    <div class="expertise-block">
-                        <h3 class="expertise-block-title">
-                            <span class="expertise-block-icon"><i class="bi bi-cpu"></i></span>
-                            Systems                        </h3>
-                        <div class="expertise-block-tags">
-                                                            <span class="expertise-tag">Rust</span>
-                                                            <span class="expertise-tag">Swift 6</span>
-                                                            <span class="expertise-tag">Tauri v2</span>
-                                                            <span class="expertise-tag">macOS Native</span>
-                                                            <span class="expertise-tag">Docker</span>
-                                                            <span class="expertise-tag">WebSockets</span>
-                                                            <span class="expertise-tag">Binary IPC</span>
-                                                            <span class="expertise-tag">PTY Sessions</span>
-                                                            <span class="expertise-tag">portable-pty</span>
-                                                            <span class="expertise-tag">Concurrency</span>
-                                                            <span class="expertise-tag">Backpressure</span>
-                                                            <span class="expertise-tag">Process Management</span>
-                                                            <span class="expertise-tag">xterm.js</span>
+                    </article>
+                                    <article class="skills-cap-card"
+                             data-skill-group="systems"
+                             data-reveal
+                             data-reveal-delay="0">
+                        <header class="skills-cap-head">
+                            <span class="skills-cap-icon" aria-hidden="true"><i class="bi bi-cpu"></i></span>
+                            <div class="skills-cap-meta">
+                                <h4 class="skills-cap-title">Systems</h4>
+                                <span class="skills-cap-count">13 capabilities</span>
+                            </div>
+                        </header>
+                        <div class="skills-cap-tags">
+                                                            <span class="skills-cap-tag">Rust</span>
+                                                            <span class="skills-cap-tag">Swift 6</span>
+                                                            <span class="skills-cap-tag">Tauri v2</span>
+                                                            <span class="skills-cap-tag">macOS Native</span>
+                                                            <span class="skills-cap-tag">Docker</span>
+                                                            <span class="skills-cap-tag">WebSockets</span>
+                                                            <span class="skills-cap-tag">Binary IPC</span>
+                                                            <span class="skills-cap-tag">PTY Sessions</span>
+                                                            <span class="skills-cap-tag">portable-pty</span>
+                                                            <span class="skills-cap-tag">Concurrency</span>
+                                                            <span class="skills-cap-tag">Backpressure</span>
+                                                            <span class="skills-cap-tag">Process Management</span>
+                                                            <span class="skills-cap-tag">xterm.js</span>
                                                     </div>
-                    </div>
-                                    <div class="expertise-block">
-                        <h3 class="expertise-block-title">
-                            <span class="expertise-block-icon"><i class="bi bi-tools"></i></span>
-                            Development                        </h3>
-                        <div class="expertise-block-tags">
-                                                            <span class="expertise-tag">Full Stack Development</span>
-                                                            <span class="expertise-tag">CMS Development</span>
-                                                            <span class="expertise-tag">Dynamic Websites</span>
-                                                            <span class="expertise-tag">Admin Panel Development</span>
-                                                            <span class="expertise-tag">API Integration</span>
-                                                            <span class="expertise-tag">Software Design</span>
-                                                            <span class="expertise-tag">Agile-Informed Workflows</span>
-                                                            <span class="expertise-tag">DevOps Exposure</span>
-                                                            <span class="expertise-tag">Bug Tracking (GitHub Issues)</span>
-                                                            <span class="expertise-tag">Database Design</span>
-                                                            <span class="expertise-tag">Debugging</span>
-                                                            <span class="expertise-tag">Performance Optimization</span>
+                    </article>
+                                    <article class="skills-cap-card"
+                             data-skill-group="development"
+                             data-reveal
+                             data-reveal-delay="50">
+                        <header class="skills-cap-head">
+                            <span class="skills-cap-icon" aria-hidden="true"><i class="bi bi-tools"></i></span>
+                            <div class="skills-cap-meta">
+                                <h4 class="skills-cap-title">Development</h4>
+                                <span class="skills-cap-count">12 capabilities</span>
+                            </div>
+                        </header>
+                        <div class="skills-cap-tags">
+                                                            <span class="skills-cap-tag">Full Stack Development</span>
+                                                            <span class="skills-cap-tag">CMS Development</span>
+                                                            <span class="skills-cap-tag">Dynamic Websites</span>
+                                                            <span class="skills-cap-tag">Admin Panel Development</span>
+                                                            <span class="skills-cap-tag">API Integration</span>
+                                                            <span class="skills-cap-tag">Software Design</span>
+                                                            <span class="skills-cap-tag">Agile-Informed Workflows</span>
+                                                            <span class="skills-cap-tag">DevOps Exposure</span>
+                                                            <span class="skills-cap-tag">Bug Tracking (GitHub Issues)</span>
+                                                            <span class="skills-cap-tag">Database Design</span>
+                                                            <span class="skills-cap-tag">Debugging</span>
+                                                            <span class="skills-cap-tag">Performance Optimization</span>
                                                     </div>
-                    </div>
+                    </article>
                             </div>
         </div>
 
-        <!-- Tools & Environment -->
-        <div class="tools-row" data-reveal>
-            <span class="tools-label"><i class="bi bi-wrench-adjustable"></i> Tools &amp; Environment</span>
-            <div class="tools-items">
-                                    <span class="tool-chip">Git</span>
-                                    <span class="tool-chip">GitHub</span>
-                                    <span class="tool-chip">VS Code</span>
-                                    <span class="tool-chip">Xcode</span>
-                                    <span class="tool-chip">Docker</span>
-                                    <span class="tool-chip">Postman</span>
-                                    <span class="tool-chip">Linux</span>
-                                    <span class="tool-chip">XAMPP</span>
-                                    <span class="tool-chip">tmux</span>
-                                    <span class="tool-chip">LM Studio</span>
-                                    <span class="tool-chip">Ollama</span>
-                                    <span class="tool-chip">Claude Code</span>
-                                    <span class="tool-chip">OpenCode</span>
-                                    <span class="tool-chip">Antigravity</span>
-                            </div>
-        </div>
+        <!-- Tier 3: Daily Toolkit & Beyond the Code (2-column split) -->
+        <div class="skills-bottom-grid" data-reveal>
+            <div class="skills-bottom-card">
+                <header class="skills-bottom-head">
+                    <span class="skills-bottom-icon" aria-hidden="true"><i class="bi bi-wrench-adjustable"></i></span>
+                    <div>
+                        <h3 class="skills-bottom-title">Tools &amp; Environment</h3>
+                        <p class="skills-bottom-sub">Daily editors, local AI runners, containers &amp; CLI</p>
+                    </div>
+                </header>
+                <div class="skills-tool-list">
+                                            <span class="skills-tool-chip">Git</span>
+                                            <span class="skills-tool-chip">GitHub</span>
+                                            <span class="skills-tool-chip">VS Code</span>
+                                            <span class="skills-tool-chip">Xcode</span>
+                                            <span class="skills-tool-chip">Docker</span>
+                                            <span class="skills-tool-chip">Postman</span>
+                                            <span class="skills-tool-chip">Linux</span>
+                                            <span class="skills-tool-chip">XAMPP</span>
+                                            <span class="skills-tool-chip">tmux</span>
+                                            <span class="skills-tool-chip">LM Studio</span>
+                                            <span class="skills-tool-chip">Ollama</span>
+                                            <span class="skills-tool-chip">Claude Code</span>
+                                            <span class="skills-tool-chip">OpenCode</span>
+                                            <span class="skills-tool-chip">Antigravity</span>
+                                    </div>
+            </div>
 
-        <!-- Soft skills -->
-        <div class="soft-skills" data-reveal>
-            <h3 class="soft-skills-title">Beyond the Code</h3>
-            <div class="soft-skills-row">
-                                    <span class="soft-skill-pill"><i class="bi bi-check-circle-fill"></i> Problem Solving</span>
-                                    <span class="soft-skill-pill"><i class="bi bi-check-circle-fill"></i> Systems Thinking</span>
-                                    <span class="soft-skill-pill"><i class="bi bi-check-circle-fill"></i> Requirement Analysis</span>
-                                    <span class="soft-skill-pill"><i class="bi bi-check-circle-fill"></i> Communication</span>
-                                    <span class="soft-skill-pill"><i class="bi bi-check-circle-fill"></i> Product Thinking</span>
-                                    <span class="soft-skill-pill"><i class="bi bi-check-circle-fill"></i> Continuous Learning</span>
-                                    <span class="soft-skill-pill"><i class="bi bi-check-circle-fill"></i> Business Understanding</span>
-                                    <span class="soft-skill-pill"><i class="bi bi-check-circle-fill"></i> Ownership</span>
-                                    <span class="soft-skill-pill"><i class="bi bi-check-circle-fill"></i> Adaptability</span>
-                                    <span class="soft-skill-pill"><i class="bi bi-check-circle-fill"></i> Critical Thinking</span>
-                            </div>
+            <div class="skills-bottom-card">
+                <header class="skills-bottom-head">
+                    <span class="skills-bottom-icon is-success" aria-hidden="true"><i class="bi bi-compass"></i></span>
+                    <div>
+                        <h3 class="skills-bottom-title">Beyond the Code</h3>
+                        <p class="skills-bottom-sub">How I scope problems, communicate, and own delivery</p>
+                    </div>
+                </header>
+                <div class="skills-soft-list">
+                                            <span class="skills-soft-pill">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>Problem Solving</span>
+                        </span>
+                                            <span class="skills-soft-pill">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>Systems Thinking</span>
+                        </span>
+                                            <span class="skills-soft-pill">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>Requirement Analysis</span>
+                        </span>
+                                            <span class="skills-soft-pill">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>Communication</span>
+                        </span>
+                                            <span class="skills-soft-pill">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>Product Thinking</span>
+                        </span>
+                                            <span class="skills-soft-pill">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>Continuous Learning</span>
+                        </span>
+                                            <span class="skills-soft-pill">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>Business Understanding</span>
+                        </span>
+                                            <span class="skills-soft-pill">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>Ownership</span>
+                        </span>
+                                            <span class="skills-soft-pill">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>Adaptability</span>
+                        </span>
+                                            <span class="skills-soft-pill">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>Critical Thinking</span>
+                        </span>
+                                    </div>
+            </div>
         </div>
     </div>
 </section>
@@ -2085,8 +2226,8 @@
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
 <!-- Site scripts -->
-<script src="assets/js/main.js?v=15" defer></script>
-<script src="assets/js/animations.js?v=12" defer></script>
+<script src="assets/js/main.js?v=16" defer></script>
+<script src="assets/js/animations.js?v=13" defer></script>
 <script src="assets/js/form-config.js?v=1" defer></script>
 <script src="assets/js/contact.js?v=13" defer></script>
 </body>

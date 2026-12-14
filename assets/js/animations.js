@@ -221,21 +221,20 @@
             clearProps: 'transform,opacity',
         });
 
-        // Skill cards stagger
-        gsap.from('.expertise-block', {
+        // Skills domain & capability cards stagger
+        gsap.from('.skills-domain-card, .skills-cap-card', {
             scrollTrigger: {
-                trigger: '.expertise-scroll-track',
+                trigger: '#skills .skills-panel',
                 start: 'top 95%',
                 once: true,
             },
             opacity: 0,
-            y: 20,
-            scale: 0.97,
+            y: 18,
             stagger: {
-                each: 0.06,
+                each: 0.04,
                 from: 'start',
             },
-            duration: 0.45,
+            duration: 0.4,
             ease: EASING.cubicOut,
             immediateRender: false,
             clearProps: 'transform,opacity',
@@ -395,7 +394,7 @@
     // =========================================================
     function initCardHoverEffects() {
         // Add perspective to cards
-        const cards = document.querySelectorAll('.project-card, .proj-card, .wid-card, .expertise-block, .why-card, .mv-card');
+        const cards = document.querySelectorAll('.project-card, .proj-card, .wid-card, .skills-domain-card, .skills-cap-card, .why-card, .mv-card');
 
         cards.forEach(card => {
             card.style.transformStyle = 'preserve-3d';
@@ -685,7 +684,7 @@
             '.eyebrow', '.section-title', '.section-lead',
             '.expertise-tag', '.tech-tag', '.fact-item', '.philosophy-item',
             '.why-card', '.mv-card', '.project-card', '.proj-card', '.wid-card',
-            '.expertise-block', '.footer-main > div', '.footer-bottom',
+            '.skills-domain-card', '.skills-cap-card', '.footer-main > div', '.footer-bottom',
         ].join(', ');
 
         const fix = () => {

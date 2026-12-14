@@ -364,6 +364,41 @@
         });
     }
 
+    // Skills discipline filter
+    var skillFilterBtns = document.querySelectorAll('[data-skill-filter]');
+    var skillCapCards = document.querySelectorAll('#skillsCapsGrid [data-skill-group]');
+    var skillsCapsGrid = document.getElementById('skillsCapsGrid');
+
+    if (skillFilterBtns.length && skillCapCards.length) {
+        skillFilterBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var group = btn.getAttribute('data-skill-filter');
+
+                skillFilterBtns.forEach(function (b) {
+                    var active = b === btn;
+                    b.classList.toggle('is-active', active);
+                    b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                });
+
+                skillCapCards.forEach(function (card) {
+                    var match = group === 'all' || card.getAttribute('data-skill-group') === group;
+                    card.hidden = !match;
+                    if (match) {
+                        card.classList.add('in-view');
+                    }
+                });
+
+                if (skillsCapsGrid) {
+                    skillsCapsGrid.classList.toggle('is-filtered', group !== 'all');
+                }
+
+                if (typeof ScrollTrigger !== 'undefined') {
+                    ScrollTrigger.refresh();
+                }
+            });
+        });
+    }
+
     // Close mobile navbar collapse after clicking a nav link or CTA
     var mainNav = document.getElementById('mainNav');
     if (mainNav && typeof bootstrap !== 'undefined' && bootstrap.Collapse) {

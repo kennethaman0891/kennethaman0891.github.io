@@ -149,13 +149,33 @@
     }
 
     /* Projects — single column on tablet & mobile */
-    .proj-head {
+    .proj-head,
+    .skills-head {
         grid-template-columns: 1fr;
         gap: 1.25rem;
     }
 
-    .proj-grid {
+    .proj-grid,
+    .skills-bottom-grid {
         grid-template-columns: 1fr;
+    }
+
+    .skills-domain-grid,
+    .skills-caps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skills-domain-card,
+    .skills-domain-card.is-wide,
+    .skills-cap-card,
+    .skills-cap-card:nth-child(4),
+    .skills-cap-card:nth-child(5) {
+        grid-column: span 1;
+    }
+
+    .skills-domain-card:last-child,
+    .skills-cap-card:last-child {
+        grid-column: 1 / -1;
     }
 }
 
@@ -302,6 +322,26 @@
     .proj-action {
         width: 100%;
         justify-content: center;
+    }
+
+    /* Skills — single column on mobile */
+    .skills-panel {
+        padding: 1.35rem;
+    }
+
+    .skills-domain-grid,
+    .skills-caps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-domain-card,
+    .skills-domain-card.is-wide,
+    .skills-cap-card,
+    .skills-cap-card:nth-child(4),
+    .skills-cap-card:nth-child(5),
+    .skills-domain-card:last-child,
+    .skills-cap-card:last-child {
+        grid-column: span 1;
     }
 }
 
