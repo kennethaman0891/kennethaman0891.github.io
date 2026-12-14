@@ -1,0 +1,5 @@
+# Security Contact Information for kennethaman.com
+Contact: mailto:kennethaman03@gmail.com
+Contact: https://kennethaman.com/contact
+Preferred-Languages: en
+Canonical: https://kennethaman.com/.well-known/security.txt
