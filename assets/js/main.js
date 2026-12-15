@@ -399,15 +399,26 @@
         });
     }
 
-    // Close mobile navbar collapse after clicking a nav link or CTA
+    // Close mobile navbar collapse after clicking a nav link/CTA, outside click, or Escape
     var mainNav = document.getElementById('mainNav');
     if (mainNav && typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
+        var hideMobileNav = function () {
+            if (mainNav.classList.contains('show')) {
+                bootstrap.Collapse.getOrCreateInstance(mainNav).hide();
+            }
+        };
         mainNav.querySelectorAll('.nav-link, .btn-cta').forEach(function (link) {
-            link.addEventListener('click', function () {
-                if (mainNav.classList.contains('show')) {
-                    bootstrap.Collapse.getOrCreateInstance(mainNav).hide();
-                }
-            });
+            link.addEventListener('click', hideMobileNav);
+        });
+        document.addEventListener('click', function (e) {
+            if (header && !header.contains(e.target)) {
+                hideMobileNav();
+            }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                hideMobileNav();
+            }
         });
     }
 })();

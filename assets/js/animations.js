@@ -115,7 +115,7 @@
             duration: 0.55,
         }, '-=0.5');
 
-        // Ambient grid parallax
+        // Subtle ambient grid parallax only (never fade out .hero-grid on scroll)
         gsap.to('.grid-overlay', {
             scrollTrigger: {
                 trigger: '.hero',
@@ -123,20 +123,7 @@
                 end: 'bottom top',
                 scrub: 1,
             },
-            y: 50,
-            opacity: 0.2,
-        });
-
-        // Subtle hero scroll parallax
-        gsap.to('.hero-grid', {
-            scrollTrigger: {
-                trigger: '.hero',
-                start: 'top top',
-                end: 'bottom top',
-                scrub: 1.5,
-            },
-            y: 45,
-            opacity: 0.15,
+            y: 40,
         });
     }
 
