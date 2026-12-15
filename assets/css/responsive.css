@@ -148,14 +148,26 @@
         padding: 1.75rem;
     }
 
-    /* Projects & Skills & About — single column on tablet & mobile */
+    /* Projects & Skills & About & Experience — single column on tablet & mobile */
     .proj-head,
     .skills-head,
     .about-head,
     .about-bento,
-    .about-pillars {
+    .about-pillars,
+    .exp-head,
+    .exp-entry-grid {
         grid-template-columns: 1fr;
         gap: 1.25rem;
+    }
+
+    .exp-meta {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem;
+    }
+
+    .exp-detail {
+        padding: 1.5rem;
     }
 
     .proj-grid,
@@ -335,7 +347,8 @@
         padding: 1.35rem;
     }
 
-    .proj-highlights {
+    .proj-highlights,
+    .exp-highlights {
         grid-template-columns: 1fr;
     }
 

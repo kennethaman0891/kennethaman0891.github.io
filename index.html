@@ -87,8 +87,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
 
     <!-- Site styles -->
-    <link href="assets/css/style.css?v=35" rel="stylesheet">
-    <link href="assets/css/responsive.css?v=24" rel="stylesheet">
+    <link href="assets/css/style.css?v=36" rel="stylesheet">
+    <link href="assets/css/responsive.css?v=25" rel="stylesheet">
 
     <!-- GSAP Animation Library (with SRI) -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
@@ -661,41 +661,123 @@
 </section>
 <section id="experience" class="section experience">
     <div class="container">
-        <div class="section-head text-center">    <span class="eyebrow" data-reveal data-reveal-delay="60">Career</span>    <h2 class="section-title mx-auto" data-reveal data-reveal-delay="60">Professional Experience</h2>    <p class="section-lead mx-auto" data-reveal data-reveal-delay="120">Where I&apos;ve worked and what I&apos;ve shipped.</p></div>
-        <div class="row g-4 justify-content-center">
-                            <div class="col-lg-10" data-reveal data-reveal-delay="0">
-                    <div class="project-card h-100">
-                        <div class="project-bar" data-bg-color="#D9541E"></div>
-                        <div class="project-body">
-                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                                <span class="project-category">Internship</span>
-                                <span class="text-muted small"><i class="bi bi-calendar3"></i> October 2025 - Present</span>
+        <!-- Split Editorial Header -->
+        <div class="section-head exp-head">
+            <div class="exp-head-main">
+                <span class="eyebrow" data-reveal>Career</span>
+                <h2 class="section-title" data-reveal data-reveal-delay="60">
+                    Professional Experience
+                </h2>
+            </div>
+            <div class="exp-head-aside" data-reveal data-reveal-delay="120">
+                <p class="section-lead">
+                    Where I&rsquo;ve worked and what I&rsquo;ve shipped &mdash; owning automation and full-stack delivery from requirements to production.
+                </p>
+                <ul class="exp-stats" aria-label="Career impact summary">
+                    <li class="exp-stat">
+                        <strong>Oct 2025</strong>
+                        <span>Active Since</span>
+                    </li>
+                    <li class="exp-stat">
+                        <strong>5h/wk</strong>
+                        <span>Manual Work Saved</span>
+                    </li>
+                    <li class="exp-stat">
+                        <strong>100%</strong>
+                        <span>End-to-End Ownership</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Architectural Timeline -->
+        <div class="exp-timeline">
+                            <article class="exp-entry" data-reveal data-reveal-delay="0">
+                    <div class="exp-bar" data-bg-color="#D9541E"></div>
+
+                    <div class="exp-entry-grid">
+                        <!-- Left Rail: Org, Period & Metadata -->
+                        <aside class="exp-meta">
+                            <div class="exp-meta-top">
+                                <span class="exp-type-badge">Internship</span>
+                                                                    <span class="exp-live-pill">
+                                        <span class="exp-live-dot" aria-hidden="true"></span>
+                                        Current
+                                    </span>
+                                                            </div>
+
+                            <div class="exp-period">
+                                <i class="bi bi-calendar3" aria-hidden="true"></i>
+                                <span>October 2025 - Present</span>
                             </div>
-                            <h3 class="project-title">AI Automation &amp; Full Stack Developer Intern</h3>
-                            <div class="project-role">
-                                <i class="bi bi-building"></i> Digisnare Technologies                                                                    &nbsp;·&nbsp; AI and Machine Learning Department                                                            </div>
-                            <div class="project-role">
-                                <i class="bi bi-geo-alt"></i> Kalaburagi, Karnataka                            </div>
-                            <p class="project-desc">Independently delivering automation and full-stack features end-to-end across live client projects.</p>
 
-                            <ul class="project-results">
-                                                                    <li><i class="bi bi-check2"></i>Independently delivered automation and full-stack features end-to-end across live client projects</li>
-                                                                    <li><i class="bi bi-check2"></i>Created and enhanced custom admin panels with AI-driven automation, reducing manual work by up to 5 hours per week</li>
-                                                                    <li><i class="bi bi-check2"></i>Built and deployed production websites and CMS platforms using PHP, Python, and JavaScript</li>
-                                                                    <li><i class="bi bi-check2"></i>Owned requirement analysis, testing, and deployment from concept through production release</li>
-                                                            </ul>
+                            <div class="exp-org-list">
+                                <div class="exp-org-item">
+                                    <span class="exp-org-icon" aria-hidden="true"><i class="bi bi-building"></i></span>
+                                    <div>
+                                        <span class="exp-org-label">Organization</span>
+                                        <strong class="exp-org-value">Digisnare Technologies</strong>
+                                    </div>
+                                </div>
+                                                                    <div class="exp-org-item">
+                                        <span class="exp-org-icon" aria-hidden="true"><i class="bi bi-cpu"></i></span>
+                                        <div>
+                                            <span class="exp-org-label">Department</span>
+                                            <span class="exp-org-value">AI and Machine Learning Department</span>
+                                        </div>
+                                    </div>
+                                                                <div class="exp-org-item">
+                                    <span class="exp-org-icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
+                                    <div>
+                                        <span class="exp-org-label">Location</span>
+                                        <span class="exp-org-value">Kalaburagi, Karnataka</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </aside>
 
-                            <div class="project-tech">
-                                                                    <span class="tech-tag">PHP</span>
-                                                                    <span class="tech-tag">Python</span>
-                                                                    <span class="tech-tag">JavaScript</span>
-                                                                    <span class="tech-tag">MySQL</span>
-                                                                    <span class="tech-tag">AI Automation</span>
-                                                                    <span class="tech-tag">CMS</span>
+                        <!-- Right Detail: Role, Deliverables & Stack -->
+                        <div class="exp-detail">
+                            <div class="exp-detail-head">
+                                <span class="exp-index" aria-hidden="true">01</span>
+                                <h3 class="exp-title">AI Automation &amp; Full Stack Developer Intern</h3>
+                            </div>
+
+                            <p class="exp-desc">Independently delivering automation and full-stack features end-to-end across live client projects.</p>
+
+                            <div class="exp-deliverables">
+                                <div class="exp-deliverables-label">Key Outcomes &amp; Contributions</div>
+                                <ul class="exp-highlights">
+                                                                            <li>
+                                            <i class="bi bi-check2" aria-hidden="true"></i>
+                                            <span>Independently delivered automation and full-stack features end-to-end across live client projects</span>
+                                        </li>
+                                                                            <li>
+                                            <i class="bi bi-check2" aria-hidden="true"></i>
+                                            <span>Created and enhanced custom admin panels with AI-driven automation, reducing manual work by up to 5 hours per week</span>
+                                        </li>
+                                                                            <li>
+                                            <i class="bi bi-check2" aria-hidden="true"></i>
+                                            <span>Built and deployed production websites and CMS platforms using PHP, Python, and JavaScript</span>
+                                        </li>
+                                                                            <li>
+                                            <i class="bi bi-check2" aria-hidden="true"></i>
+                                            <span>Owned requirement analysis, testing, and deployment from concept through production release</span>
+                                        </li>
+                                                                    </ul>
+                            </div>
+
+                            <div class="exp-tech" aria-label="Technologies used">
+                                                                    <span class="exp-tech-tag">PHP</span>
+                                                                    <span class="exp-tech-tag">Python</span>
+                                                                    <span class="exp-tech-tag">JavaScript</span>
+                                                                    <span class="exp-tech-tag">MySQL</span>
+                                                                    <span class="exp-tech-tag">AI Automation</span>
+                                                                    <span class="exp-tech-tag">CMS</span>
                                                             </div>
                         </div>
                     </div>
-                </div>
+                </article>
                     </div>
     </div>
 </section>

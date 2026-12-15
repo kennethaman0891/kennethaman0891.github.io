@@ -2077,6 +2077,310 @@ img, svg {
     max-width: 620px;
 }
 
+/* ---------- Experience (Redesigned Career Timeline) ---------- */
+
+.experience {
+    background: var(--bg);
+}
+
+.exp-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2.5rem;
+    align-items: end;
+    margin-bottom: 2.5rem;
+}
+
+.exp-head-main,
+.exp-head-aside {
+    min-width: 0;
+}
+
+.exp-head-main .section-title {
+    margin-bottom: 0;
+}
+
+.exp-head-aside .section-lead {
+    margin: 0 0 1.35rem;
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 52ch;
+}
+
+.exp-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    list-style: none;
+    padding: 1rem 0 0;
+    margin: 0;
+    border-top: 1px solid var(--border);
+}
+
+.exp-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.exp-stat strong {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.exp-stat span {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-faint);
+}
+
+.exp-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.exp-entry {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.3s var(--ease), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.exp-entry:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-border-strong);
+    box-shadow: var(--shadow-lg);
+}
+
+.exp-bar {
+    height: 4px;
+    width: 100%;
+}
+
+.exp-entry-grid {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.45fr);
+    gap: 0;
+}
+
+.exp-meta {
+    padding: 2rem;
+    background: var(--surface-2);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.exp-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.exp-type-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    background: var(--accent-tint);
+    border: 1px solid var(--accent-border);
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+}
+
+.exp-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--success-text);
+    background: var(--success-tint);
+    border: 1px solid var(--success-border);
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+}
+
+.exp-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+}
+
+.exp-period {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.exp-period i {
+    color: var(--accent-text);
+}
+
+.exp-org-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+}
+
+.exp-org-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    min-width: 0;
+}
+
+.exp-org-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+}
+
+.exp-org-label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+.exp-org-value {
+    display: block;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+.exp-detail {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    min-width: 0;
+}
+
+.exp-detail-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.exp-index {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-text);
+    background: var(--accent-tint);
+    border: 1px solid var(--accent-border);
+    padding: 0.22rem 0.58rem;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.exp-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.55rem);
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+    letter-spacing: -0.015em;
+}
+
+.exp-desc {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.exp-deliverables {
+    padding: 1.1rem 1.2rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.exp-deliverables-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 0.7rem;
+}
+
+.exp-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 1.25rem;
+}
+
+.exp-highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.exp-highlights i {
+    color: var(--success-text);
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    margin-top: 0.12rem;
+}
+
+.exp-tech {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+}
+
+.exp-tech-tag {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-pill);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
 /* ---------- Projects ---------- */
 
 .projects {
