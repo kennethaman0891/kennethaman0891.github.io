@@ -545,6 +545,26 @@
         text-overflow: clip;
     }
 
+    /* Hero Bento Snapshot mobile */
+    .hero-bento {
+        padding: 1.15rem;
+    }
+
+    .hero-bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-bento-tile.is-metric {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+    }
+
+    .hero-bento-cta {
+        width: 100%;
+        justify-content: center;
+    }
+
     /* About */
     .about-story-card,
     .facts-card,

@@ -87,8 +87,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
 
     <!-- Site styles -->
-    <link href="assets/css/style.css?v=37" rel="stylesheet">
-    <link href="assets/css/responsive.css?v=27" rel="stylesheet">
+    <link href="assets/css/style.css?v=38" rel="stylesheet">
+    <link href="assets/css/responsive.css?v=28" rel="stylesheet">
 
     <!-- GSAP Animation Library (with SRI) -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
@@ -208,264 +208,67 @@
                 </dl>
             </div>
 
-            <!-- Right column: Interactive Systems Runtime Inspector -->
+            <!-- Right column: Engineering Bento Snapshot -->
             <div class="hero-visual">
-                <div class="hero-console" data-hero-console>
-                    <div class="hero-console-bar">
-                        <div class="hero-console-id">
-                            <span class="hero-console-badge">KA // RUNTIME</span>
-                            <span class="hero-console-title">kenneth.systems</span>
+                <div class="hero-bento" aria-label="Engineering highlights">
+                    <div class="hero-bento-head">
+                        <div class="hero-bento-person">
+                            <span class="hero-bento-avatar" aria-hidden="true">KA</span>
+                            <div>
+                                <strong class="hero-bento-name">Kenneth Aman</strong>
+                                <span class="hero-bento-loc">
+                                    <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                                    Karnataka, India                                </span>
+                            </div>
                         </div>
-                        <span class="hero-console-live">
-                            <span class="hero-console-live-dot" aria-hidden="true"></span>
-                            ACTIVE &middot; 3 SYSTEMS
-                        </span>
+                        <span class="hero-bento-status">
+                            <span class="hero-dot" aria-hidden="true"></span>
+                            Open for work                        </span>
                     </div>
 
-                    <div class="hero-console-tabs" role="tablist" aria-label="Featured system architectures">
-                        <button type="button"
-                                class="hero-console-tab is-active"
-                                role="tab"
-                                id="hero-tab-orchestrator"
-                                aria-selected="true"
-                                aria-controls="hero-panel-orchestrator"
-                                data-console-tab="orchestrator">
-                            <span class="hero-tab-num" aria-hidden="true">01</span>
-                            <span>Orchestrator</span>
-                        </button>
-                        <button type="button"
-                                class="hero-console-tab"
-                                role="tab"
-                                id="hero-tab-local-ai"
-                                aria-selected="false"
-                                aria-controls="hero-panel-local-ai"
-                                tabindex="-1"
-                                data-console-tab="local-ai">
-                            <span class="hero-tab-num" aria-hidden="true">02</span>
-                            <span>Local AI</span>
-                        </button>
-                        <button type="button"
-                                class="hero-console-tab"
-                                role="tab"
-                                id="hero-tab-automation"
-                                aria-selected="false"
-                                aria-controls="hero-panel-automation"
-                                tabindex="-1"
-                                data-console-tab="automation">
-                            <span class="hero-tab-num" aria-hidden="true">03</span>
-                            <span>Automation</span>
-                        </button>
+                    <div class="hero-bento-grid">
+                        <a href="#projects" class="hero-bento-tile is-featured">
+                            <div class="hero-bento-tile-top">
+                                <span class="hero-bento-icon" aria-hidden="true"><i class="bi bi-diagram-3"></i></span>
+                                <span class="hero-bento-tag">Flagship &middot; v2.3.1</span>
+                            </div>
+                            <h2 class="hero-bento-title">Multi-Agent AI Orchestration</h2>
+                            <p class="hero-bento-desc">Task Orchestrator coordinating 4 AI coding agents across 1&ndash;16 native PTY workspaces.</p>
+                            <span class="hero-bento-meta">Rust &middot; Tauri v2 &middot; FastAPI &middot; React 19</span>
+                        </a>
+
+                        <a href="#projects" class="hero-bento-tile">
+                            <div class="hero-bento-tile-top">
+                                <span class="hero-bento-icon is-info" aria-hidden="true"><i class="bi bi-mic"></i></span>
+                                <span class="hero-bento-tag">Offline AI</span>
+                            </div>
+                            <h2 class="hero-bento-title">VoiceFlow Dictation</h2>
+                            <p class="hero-bento-desc">100% on-device Whisper speech-to-text for macOS &amp; desktop.</p>
+                            <span class="hero-bento-meta">Swift 6 &middot; Rust &middot; WASM</span>
+                        </a>
+
+                        <a href="#projects" class="hero-bento-tile">
+                            <div class="hero-bento-tile-top">
+                                <span class="hero-bento-icon is-success" aria-hidden="true"><i class="bi bi-window-stack"></i></span>
+                                <span class="hero-bento-tag">Production</span>
+                            </div>
+                            <h2 class="hero-bento-title">Full-Stack &amp; CMS</h2>
+                            <p class="hero-bento-desc">Custom admin panels, SEO controls &amp; client platforms shipped live.</p>
+                            <span class="hero-bento-meta">PHP 8 &middot; MySQL &middot; Next.js 15</span>
+                        </a>
+
+                        <a href="#experience" class="hero-bento-tile is-metric">
+                            <div class="hero-bento-metric-val">5 hrs<span>/wk</span></div>
+                            <div class="hero-bento-metric-label">Manual workflow time eliminated via AI &amp; WhatsApp / Drive automation</div>
+                        </a>
                     </div>
 
-                    <div class="hero-console-body">
-                        <!-- Panel 1: Task Orchestrator -->
-                        <div class="hero-console-panel is-active"
-                             role="tabpanel"
-                             id="hero-panel-orchestrator"
-                             aria-labelledby="hero-tab-orchestrator"
-                             data-console-panel="orchestrator">
-                            <div class="hero-console-head">
-                                <div>
-                                    <span class="hero-console-kicker">Featured System &middot; v2.3.1</span>
-                                    <h2 class="hero-console-name">Task Orchestrator</h2>
-                                </div>
-                                <span class="hero-console-tag">3-Tier Desktop</span>
-                            </div>
-
-                            <div class="hero-pipeline">
-                                <div class="hero-node">
-                                    <span class="hero-node-icon is-indigo" aria-hidden="true"><i class="bi bi-window-split"></i></span>
-                                    <div class="hero-node-copy">
-                                        <strong>React 19 + xterm.js Grid</strong>
-                                        <span>1&ndash;16 resizable terminal workspaces</span>
-                                    </div>
-                                    <span class="hero-node-badge">L1 &middot; UI</span>
-                                </div>
-                                <div class="hero-node">
-                                    <span class="hero-node-icon is-cyan" aria-hidden="true"><i class="bi bi-cpu"></i></span>
-                                    <div class="hero-node-copy">
-                                        <strong>FastAPI Control Plane</strong>
-                                        <span>Task routing, token tracking &amp; WS sync</span>
-                                    </div>
-                                    <span class="hero-node-badge">L2 &middot; API</span>
-                                </div>
-                                <div class="hero-node">
-                                    <span class="hero-node-icon is-emerald" aria-hidden="true"><i class="bi bi-terminal"></i></span>
-                                    <div class="hero-node-copy">
-                                        <strong>Rust + Tauri v2 Native PTY</strong>
-                                        <span>OpenCode, Claude, Codex &amp; Gemini agents</span>
-                                    </div>
-                                    <span class="hero-node-badge">L3 &middot; PTY</span>
-                                </div>
-                            </div>
-
-                            <dl class="hero-console-specs">
-                                <div>
-                                    <dt>Agents</dt>
-                                    <dd>4 Parallel</dd>
-                                </div>
-                                <div>
-                                    <dt>Workspace</dt>
-                                    <dd>1&ndash;16 Panes</dd>
-                                </div>
-                                <div>
-                                    <dt>Runtime</dt>
-                                    <dd>Native PTY</dd>
-                                </div>
-                            </dl>
-
-                            <div class="hero-console-footer">
-                                <div class="hero-console-chips">
-                                    <span>Rust</span>
-                                    <span>Tauri v2</span>
-                                    <span>FastAPI</span>
-                                    <span>React 19</span>
-                                </div>
-                                <a href="#projects" class="hero-console-link">
-                                    Inspect <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Panel 2: VoiceFlow -->
-                        <div class="hero-console-panel"
-                             role="tabpanel"
-                             id="hero-panel-local-ai"
-                             aria-labelledby="hero-tab-local-ai"
-                             data-console-panel="local-ai"
-                             hidden>
-                            <div class="hero-console-head">
-                                <div>
-                                    <span class="hero-console-kicker">Local-First AI &middot; 100% Offline</span>
-                                    <h2 class="hero-console-name">VoiceFlow Dictation</h2>
-                                </div>
-                                <span class="hero-console-tag">Zero Cloud</span>
-                            </div>
-
-                            <div class="hero-pipeline">
-                                <div class="hero-node">
-                                    <span class="hero-node-icon is-emerald" aria-hidden="true"><i class="bi bi-soundwave"></i></span>
-                                    <div class="hero-node-copy">
-                                        <strong>Low-Latency Audio + VAD</strong>
-                                        <span>Global hotkey capture &amp; silence detection</span>
-                                    </div>
-                                    <span class="hero-node-badge">L1 &middot; DSP</span>
-                                </div>
-                                <div class="hero-node">
-                                    <span class="hero-node-icon is-indigo" aria-hidden="true"><i class="bi bi-stars"></i></span>
-                                    <div class="hero-node-copy">
-                                        <strong>On-Device Whisper Inference</strong>
-                                        <span>Native Swift 6 &amp; Rust / WebAssembly engine</span>
-                                    </div>
-                                    <span class="hero-node-badge">L2 &middot; ML</span>
-                                </div>
-                                <div class="hero-node">
-                                    <span class="hero-node-icon is-cyan" aria-hidden="true"><i class="bi bi-cursor-text"></i></span>
-                                    <div class="hero-node-copy">
-                                        <strong>Instant Paste-to-Cursor</strong>
-                                        <span>macOS native &amp; cross-platform Tauri 2.0</span>
-                                    </div>
-                                    <span class="hero-node-badge">L3 &middot; OS</span>
-                                </div>
-                            </div>
-
-                            <dl class="hero-console-specs">
-                                <div>
-                                    <dt>Privacy</dt>
-                                    <dd>100% Local</dd>
-                                </div>
-                                <div>
-                                    <dt>Engine</dt>
-                                    <dd>Whisper + WASM</dd>
-                                </div>
-                                <div>
-                                    <dt>Target</dt>
-                                    <dd>macOS &amp; Desktop</dd>
-                                </div>
-                            </dl>
-
-                            <div class="hero-console-footer">
-                                <div class="hero-console-chips">
-                                    <span>Swift 6</span>
-                                    <span>Rust</span>
-                                    <span>Whisper</span>
-                                    <span>WASM</span>
-                                </div>
-                                <a href="#projects" class="hero-console-link">
-                                    Inspect <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Panel 3: Production Automation -->
-                        <div class="hero-console-panel"
-                             role="tabpanel"
-                             id="hero-panel-automation"
-                             aria-labelledby="hero-tab-automation"
-                             data-console-panel="automation"
-                             hidden>
-                            <div class="hero-console-head">
-                                <div>
-                                    <span class="hero-console-kicker">Business Automation &middot; Live</span>
-                                    <h2 class="hero-console-name">CMS &amp; Workflow Bridges</h2>
-                                </div>
-                                <span class="hero-console-tag">Production</span>
-                            </div>
-
-                            <div class="hero-pipeline">
-                                <div class="hero-node">
-                                    <span class="hero-node-icon is-indigo" aria-hidden="true"><i class="bi bi-window-stack"></i></span>
-                                    <div class="hero-node-copy">
-                                        <strong>Custom Admin &amp; Dynamic CMS</strong>
-                                        <span>PHP 8, MySQL &amp; automated SEO controls</span>
-                                    </div>
-                                    <span class="hero-node-badge">L1 &middot; WEB</span>
-                                </div>
-                                <div class="hero-node">
-                                    <span class="hero-node-icon is-emerald" aria-hidden="true"><i class="bi bi-whatsapp"></i></span>
-                                    <div class="hero-node-copy">
-                                        <strong>Node.js WhatsApp Bridge</strong>
-                                        <span>Automated client alerts &amp; inquiry routing</span>
-                                    </div>
-                                    <span class="hero-node-badge">L2 &middot; MSG</span>
-                                </div>
-                                <div class="hero-node">
-                                    <span class="hero-node-icon is-cyan" aria-hidden="true"><i class="bi bi-file-earmark-spreadsheet"></i></span>
-                                    <div class="hero-node-copy">
-                                        <strong>Reporting &amp; Drive Sync</strong>
-                                        <span>PhpSpreadsheet pipelines &amp; Google Drive API</span>
-                                    </div>
-                                    <span class="hero-node-badge">L3 &middot; SYNC</span>
-                                </div>
-                            </div>
-
-                            <dl class="hero-console-specs">
-                                <div>
-                                    <dt>Stack</dt>
-                                    <dd>PHP 8 + MySQL</dd>
-                                </div>
-                                <div>
-                                    <dt>Bridge</dt>
-                                    <dd>WhatsApp + Drive</dd>
-                                </div>
-                                <div>
-                                    <dt>Impact</dt>
-                                    <dd>5h/wk Saved</dd>
-                                </div>
-                            </dl>
-
-                            <div class="hero-console-footer">
-                                <div class="hero-console-chips">
-                                    <span>PHP 8</span>
-                                    <span>MySQL</span>
-                                    <span>Node.js</span>
-                                    <span>Drive API</span>
-                                </div>
-                                <a href="#projects" class="hero-console-link">
-                                    Inspect <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
+                    <div class="hero-bento-foot">
+                        <span class="hero-bento-note">End-to-end delivery: architecture &rarr; deployment</span>
+                        <a href="#enquiry" class="hero-bento-cta">
+                            <span>Discuss a Project</span>
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
 
