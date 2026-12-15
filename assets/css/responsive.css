@@ -283,6 +283,18 @@
     }
 
     /* Footer — 2 columns on tablet */
+    .footer-cta-band {
+        padding: 1.5rem;
+    }
+
+    .footer-cta-actions {
+        width: 100%;
+    }
+
+    .footer-cta-actions .btn {
+        flex: 1 1 160px;
+    }
+
     .footer-main {
         grid-template-columns: 1fr 1fr;
         gap: 2.25rem;
@@ -377,6 +389,10 @@
     .footer-bottom {
         flex-direction: column;
         text-align: center;
+        justify-content: center;
+    }
+
+    .footer-bottom-right {
         justify-content: center;
     }
 

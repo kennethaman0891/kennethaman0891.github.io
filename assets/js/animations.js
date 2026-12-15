@@ -505,15 +505,19 @@
         gsap.from('.footer-social a', {
             scrollTrigger: {
                 trigger: '.footer-social',
-                start: 'top 92%',
+                start: 'top 98%',
+                once: true,
             },
-            scale: 0,
+            scale: 0.8,
+            opacity: 0,
             stagger: {
-                each: 0.08,
+                each: 0.06,
                 from: 'start',
             },
-            duration: 0.5,
-            ease: EASING.elastic,
+            duration: 0.4,
+            ease: EASING.cubicOut,
+            immediateRender: false,
+            clearProps: 'transform,opacity',
         });
 
         // Theme toggle rotation
@@ -684,7 +688,7 @@
             '.eyebrow', '.section-title', '.section-lead',
             '.expertise-tag', '.tech-tag', '.fact-item', '.philosophy-item',
             '.why-card', '.mv-card', '.project-card', '.proj-card', '.wid-card',
-            '.skills-domain-card', '.skills-cap-card', '.footer-main > div', '.footer-bottom',
+            '.skills-domain-card', '.skills-cap-card', '.footer-social a', '.footer-main > div', '.footer-bottom',
         ].join(', ');
 
         const fix = () => {
