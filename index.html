@@ -87,8 +87,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
 
     <!-- Site styles -->
-    <link href="assets/css/style.css?v=33" rel="stylesheet">
-    <link href="assets/css/responsive.css?v=22" rel="stylesheet">
+    <link href="assets/css/style.css?v=34" rel="stylesheet">
+    <link href="assets/css/responsive.css?v=23" rel="stylesheet">
 
     <!-- GSAP Animation Library (with SRI) -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
@@ -497,86 +497,120 @@
 </div>
 <section id="about" class="section about">
     <div class="container">
-        <div class="section-head text-center">    <span class="eyebrow" data-reveal data-reveal-delay="60">About Me</span>    <h2 class="section-title mx-auto" data-reveal data-reveal-delay="60">Technology has never been just about writing code for me.</h2>    <p class="section-lead mx-auto" data-reveal data-reveal-delay="120">I&apos;m Kenneth Aman, an Automation Engineer and Full Stack Developer with hands-on, end-to-end experience independently building and shipping dynamic web applications, custom administration systems, workflow automation, AI-enabled tooling, and multi-agent orchestration workflows.</p></div>
-        <div class="row g-5 about-main">
-            <!-- Bio -->
-            <div class="col-lg-7" data-reveal>
-                <div class="about-bio">
-                    <p class="about-lead-text">I&apos;m Kenneth Aman, an Automation Engineer and Full Stack Developer with hands-on, end-to-end experience independently building and shipping dynamic web applications, custom administration systems, workflow automation, AI-enabled tooling, and multi-agent orchestration workflows.</p>
-                    <p class="about-text">Proficient in Python, PHP, Swift 6, Rust, TypeScript, JavaScript, Next.js 15, React 19, Tauri 2.0, Django, FastAPI, MySQL, and REST APIs, with hands-on experience building local-first AI tooling (Whisper, Ollama, WebAssembly), real-time terminal systems, WhatsApp / Google Drive workflow bridges, and production deployments. I believe every business challenge can be simplified through thoughtful engineering, intelligent automation, and scalable systems.</p>
-                    <p class="about-text">Today, my focus is on combining Full Stack Development, AI Automation, and modern software engineering principles to build reliable, maintainable, and scalable digital products.</p>
-                </div>
+        <!-- Split Editorial Header (intro shown once, no duplication) -->
+        <div class="section-head about-head">
+            <div class="about-head-main">
+                <span class="eyebrow" data-reveal>About Me</span>
+                <h2 class="section-title" data-reveal data-reveal-delay="60">
+                    Technology has never been just about writing code for me.                </h2>
             </div>
-
-            <!-- Quick facts -->
-            <div class="col-lg-5" data-reveal data-reveal-delay="100">
-                <div class="facts-card">
-                    <div class="facts-header">
-                        <h3 class="facts-title">
-                            <span class="facts-title-icon" aria-hidden="true"><i class="bi bi-person-lines-fill"></i></span>
-                            Quick Facts
-                        </h3>
-                        <span class="facts-status-pill">Open for work</span>
-                    </div>
-                    <ul class="facts-list">
-                        <li class="fact-item">
-                            <span class="fact-icon"><i class="bi bi-person-badge"></i></span>
-                            <span class="fact-body">
-                                <span class="fact-label">Role</span>
-                                <span class="fact-value">AI Automation Engineer | Full-Stack Developer | Systems Builder</span>
-                            </span>
-                        </li>
-                        <li class="fact-item">
-                            <span class="fact-icon"><i class="bi bi-geo-alt"></i></span>
-                            <span class="fact-body">
-                                <span class="fact-label">Location</span>
-                                <span class="fact-value">Karnataka, India</span>
-                            </span>
-                        </li>
-                        <li class="fact-item">
-                            <span class="fact-icon"><i class="bi bi-envelope"></i></span>
-                            <span class="fact-body">
-                                <span class="fact-label">Email</span>
-                                <span class="fact-value">
-                                    <a href="mailto:kennethaman03@gmail.com">kennethaman03@gmail.com</a>
-                                </span>
-                            </span>
-                        </li>
-                        <li class="fact-item">
-                            <span class="fact-icon"><i class="bi bi-lightning-charge"></i></span>
-                            <span class="fact-body">
-                                <span class="fact-label">Availability</span>
-                                <span class="fact-value fact-available">Open for work</span>
-                            </span>
-                        </li>
-                    </ul>
+            <div class="about-head-aside" data-reveal data-reveal-delay="120">
+                <p class="section-lead">I&apos;m Kenneth Aman, an Automation Engineer and Full Stack Developer with hands-on, end-to-end experience independently building and shipping dynamic web applications, custom administration systems, workflow automation, AI-enabled tooling, and multi-agent orchestration workflows.</p>
+                <div class="about-badges" aria-label="Core focus areas">
+                    <span class="about-badge"><i class="bi bi-cpu" aria-hidden="true"></i> Multi-Agent AI</span>
+                    <span class="about-badge"><i class="bi bi-layers" aria-hidden="true"></i> Full-Stack Systems</span>
+                    <span class="about-badge"><i class="bi bi-gear-wide-connected" aria-hidden="true"></i> Workflow Automation</span>
                 </div>
             </div>
         </div>
 
-        <!-- Mission / Vision / Career Goal -->
-        <div class="row g-5 mt-5">
-            <div class="col-md-4" data-reveal>
-                <div class="mv-card">
-                    <div class="mv-icon"><i class="bi bi-bullseye"></i></div>
-                    <h3 class="mv-title">My Mission</h3>
-                    <p class="mv-text">Build intelligent software that reduces manual work, automates business processes, and creates long-term digital value.</p>
+        <!-- Main Bento: Narrative Card + Quick Facts Panel -->
+        <div class="about-bento">
+            <article class="about-story-card" data-reveal>
+                <div class="about-story-head">
+                    <span class="about-story-kicker">Background &amp; Approach</span>
+                    <span class="about-story-index" aria-hidden="true">01</span>
                 </div>
-            </div>
-            <div class="col-md-4" data-reveal data-reveal-delay="80">
-                <div class="mv-card">
-                    <div class="mv-icon mv-icon-alt"><i class="bi bi-eye"></i></div>
-                    <h3 class="mv-title">My Vision</h3>
-                    <p class="mv-text">To become a globally recognized Systems Builder and AI Engineer who creates technology that transforms how businesses operate.</p>
+
+                <p class="about-text">Proficient in Python, PHP, Swift 6, Rust, TypeScript, JavaScript, Next.js 15, React 19, Tauri 2.0, Django, FastAPI, MySQL, and REST APIs, with hands-on experience building local-first AI tooling (Whisper, Ollama, WebAssembly), real-time terminal systems, WhatsApp / Google Drive workflow bridges, and production deployments. I believe every business challenge can be simplified through thoughtful engineering, intelligent automation, and scalable systems.</p>
+
+                <blockquote class="about-focus-callout">
+                    <span class="about-focus-label">Current Focus</span>
+                    <p>Today, my focus is on combining Full Stack Development, AI Automation, and modern software engineering principles to build reliable, maintainable, and scalable digital products.</p>
+                </blockquote>
+
+                <div class="about-story-actions">
+                    <a href="#projects" class="btn btn-primary btn-sm">
+                        <span>Explore Built Systems</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-outline btn-sm">
+                        <span>Start a Conversation</span>
+                    </a>
                 </div>
-            </div>
-            <div class="col-md-4" data-reveal data-reveal-delay="160">
-                <div class="mv-card">
-                    <div class="mv-icon mv-icon-goal"><i class="bi bi-rocket-takeoff"></i></div>
-                    <h3 class="mv-title">Career Focus</h3>
-                    <p class="mv-text">To become a world-class AI Systems Engineer and Product Builder, creating intelligent software platforms that combine automation, scalable architecture, and business-focused engineering to solve real-world challenges.</p>
+            </article>
+
+            <aside class="facts-card" data-reveal data-reveal-delay="80" aria-label="Quick Facts">
+                <div class="facts-header">
+                    <h3 class="facts-title">
+                        <span class="facts-title-icon" aria-hidden="true"><i class="bi bi-person-lines-fill"></i></span>
+                        Quick Facts
+                    </h3>
+                    <span class="facts-status-pill">Open for work</span>
                 </div>
-            </div>
+                <ul class="facts-list">
+                    <li class="fact-item">
+                        <span class="fact-icon" aria-hidden="true"><i class="bi bi-person-badge"></i></span>
+                        <span class="fact-body">
+                            <span class="fact-label">Role</span>
+                            <span class="fact-value">AI Automation Engineer | Full-Stack Developer | Systems Builder</span>
+                        </span>
+                    </li>
+                    <li class="fact-item">
+                        <span class="fact-icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
+                        <span class="fact-body">
+                            <span class="fact-label">Location</span>
+                            <span class="fact-value">Karnataka, India</span>
+                        </span>
+                    </li>
+                    <li class="fact-item">
+                        <span class="fact-icon" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                        <span class="fact-body">
+                            <span class="fact-label">Email</span>
+                            <span class="fact-value">
+                                <a href="mailto:kennethaman03@gmail.com">kennethaman03@gmail.com</a>
+                            </span>
+                        </span>
+                    </li>
+                    <li class="fact-item">
+                        <span class="fact-icon" aria-hidden="true"><i class="bi bi-lightning-charge"></i></span>
+                        <span class="fact-body">
+                            <span class="fact-label">Availability</span>
+                            <span class="fact-value fact-available">Open for work</span>
+                        </span>
+                    </li>
+                </ul>
+            </aside>
+        </div>
+
+        <!-- Mission / Vision / Career Focus -->
+        <div class="about-pillars">
+            <article class="mv-card" data-reveal>
+                <div class="mv-card-top">
+                    <div class="mv-icon" aria-hidden="true"><i class="bi bi-bullseye"></i></div>
+                    <span class="mv-num" aria-hidden="true">01</span>
+                </div>
+                <h3 class="mv-title">My Mission</h3>
+                <p class="mv-text">Build intelligent software that reduces manual work, automates business processes, and creates long-term digital value.</p>
+            </article>
+
+            <article class="mv-card" data-reveal data-reveal-delay="70">
+                <div class="mv-card-top">
+                    <div class="mv-icon mv-icon-alt" aria-hidden="true"><i class="bi bi-eye"></i></div>
+                    <span class="mv-num" aria-hidden="true">02</span>
+                </div>
+                <h3 class="mv-title">My Vision</h3>
+                <p class="mv-text">To become a globally recognized Systems Builder and AI Engineer who creates technology that transforms how businesses operate.</p>
+            </article>
+
+            <article class="mv-card" data-reveal data-reveal-delay="140">
+                <div class="mv-card-top">
+                    <div class="mv-icon mv-icon-goal" aria-hidden="true"><i class="bi bi-rocket-takeoff"></i></div>
+                    <span class="mv-num" aria-hidden="true">03</span>
+                </div>
+                <h3 class="mv-title">Career Focus</h3>
+                <p class="mv-text">To become a world-class AI Systems Engineer and Product Builder, creating intelligent software platforms that combine automation, scalable architecture, and business-focused engineering to solve real-world challenges.</p>
+            </article>
         </div>
     </div>
 </section>
@@ -2247,13 +2281,6 @@
         <!-- Bottom Bar -->
         <div class="footer-bottom">
             <span>&copy; 2026 Kenneth Aman. All rights reserved.</span>
-            <div class="footer-bottom-right">
-                <span class="footer-stack-note">Built end-to-end with PHP, CSS &amp; Vanilla JS</span>
-                <a href="#hero" class="footer-top-link">
-                    <span>Back to top</span>
-                    <i class="bi bi-arrow-up" aria-hidden="true"></i>
-                </a>
-            </div>
         </div>
     </div>
 </footer>
@@ -2268,7 +2295,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
 <!-- Site scripts -->
 <script src="assets/js/main.js?v=16" defer></script>
-<script src="assets/js/animations.js?v=14" defer></script>
+<script src="assets/js/animations.js?v=15" defer></script>
 <script src="assets/js/form-config.js?v=1" defer></script>
 <script src="assets/js/contact.js?v=13" defer></script>
 </body>

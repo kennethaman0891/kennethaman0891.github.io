@@ -353,7 +353,7 @@
         // Mission/Vision cards
         gsap.from('.mv-card', {
             scrollTrigger: {
-                trigger: '.about .row.mt-5',
+                trigger: '.about-pillars',
                 start: 'top 95%',
                 once: true,
             },

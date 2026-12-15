@@ -148,9 +148,12 @@
         padding: 1.75rem;
     }
 
-    /* Projects — single column on tablet & mobile */
+    /* Projects & Skills & About — single column on tablet & mobile */
     .proj-head,
-    .skills-head {
+    .skills-head,
+    .about-head,
+    .about-bento,
+    .about-pillars {
         grid-template-columns: 1fr;
         gap: 1.25rem;
     }
@@ -251,13 +254,10 @@
     }
 
     /* About — give text room on smaller screens */
-    .about-bio {
-        padding-right: 0;
-    }
-
+    .about-story-card,
     .facts-card,
     .mv-card {
-        padding: 1.75rem 1.5rem;
+        padding: 1.5rem 1.35rem;
     }
 
     /* Contact — two columns become single row */

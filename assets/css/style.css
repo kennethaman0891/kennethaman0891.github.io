@@ -3844,31 +3844,150 @@ img, svg {
     pointer-events: none;
 }
 
-/* ---------- About (v2) ---------- */
+/* ---------- About (Redesigned Architectural Layout) ---------- */
 
-/* About main layout */
-.about-main {
-    align-items: stretch;
+.about-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2.5rem;
+    align-items: end;
+    margin-bottom: 2.5rem;
 }
 
-.about-bio {
-    padding: 0.75rem 1.5rem 0.75rem 0;
+.about-head-main,
+.about-head-aside {
+    min-width: 0;
 }
 
-.about-lead-text {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-weight: 500;
-    line-height: 1.65;
+.about-head-main .section-title {
+    margin-bottom: 0;
+}
+
+.about-head-aside .section-lead {
+    margin: 0 0 1.25rem;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+.about-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.about-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 600;
     color: var(--text);
-    margin: 0 0 1.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.38rem 0.82rem;
+    border-radius: 999px;
+}
+
+.about-badge i {
+    color: var(--accent-text);
+    font-size: 0.9rem;
+}
+
+/* Main 2-column Bento */
+.about-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    gap: 1.5rem;
+    align-items: stretch;
+    margin-bottom: 1.5rem;
+}
+
+.about-story-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.about-story-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent);
+}
+
+.about-story-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.about-story-kicker {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+}
+
+.about-story-index {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
 }
 
 .about-text {
     color: var(--text-muted);
-    font-size: 1.04rem;
-    line-height: 1.85;
-    margin: 0 0 1.5rem;
+    font-size: 1rem;
+    line-height: 1.78;
+    margin: 0;
+}
+
+.about-focus-callout {
+    margin: 0;
+    padding: 1rem 1.2rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+}
+
+.about-focus-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin-bottom: 0.35rem;
+}
+
+.about-focus-callout p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--text);
+}
+
+.about-story-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
 }
 
 /* Quick facts card */
@@ -4040,23 +4159,32 @@ img, svg {
     box-shadow: 0 0 8px var(--success-glow);
 }
 
-/* Mission & Vision cards */
+/* Mission / Vision / Career Pillars */
+.about-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
 .mv-card {
     position: relative;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 2.5rem 2.25rem;
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
     height: 100%;
     overflow: hidden;
-    transition: transform 0.3s var(--ease), border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: transform 0.3s var(--ease), border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .mv-card::before {
     content: '';
     position: absolute;
-    width: 10rem;
-    height: 10rem;
+    width: 9rem;
+    height: 9rem;
     top: -4rem;
     right: -4rem;
     border-radius: 50%;
@@ -4067,20 +4195,36 @@ img, svg {
 .mv-card:hover {
     transform: translateY(-4px);
     border-color: var(--accent-border-strong);
+    box-shadow: var(--shadow-sm);
+}
+
+.mv-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
 }
 
 .mv-icon {
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 2.85rem;
+    height: 2.85rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0.85rem;
+    border-radius: 0.75rem;
     background: var(--accent-tint-md);
     border: 1px solid var(--accent-border);
     color: var(--accent-text);
-    font-size: 1.6rem;
-    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.mv-num {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
 }
 
 .mv-icon-alt {
@@ -4096,15 +4240,18 @@ img, svg {
 }
 
 .mv-title {
-    font-size: 1.3rem;
-    margin-bottom: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.55rem;
 }
 
 .mv-text {
     color: var(--text-muted);
-    font-size: 1.02rem;
+    font-size: 0.94rem;
     margin: 0;
-    line-height: 1.8;
+    line-height: 1.68;
 }
 
 /* ---------- Projects (v2) ---------- */
@@ -4653,42 +4800,17 @@ img, svg {
 
 .footer-bottom {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.85rem 1.5rem;
+    gap: 0.75rem;
     color: var(--text-faint);
     font-size: 0.84rem;
     border-top: 1px solid var(--border);
     padding-top: 1.5rem;
+    text-align: center;
     position: relative;
     z-index: 1;
-}
-
-.footer-bottom-right {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-}
-
-.footer-stack-note {
-    color: var(--text-faint);
-}
-
-.footer-top-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    color: var(--text-muted);
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.footer-top-link:hover {
-    color: var(--accent-text);
-    transform: translateY(-1px);
 }
 
 /* ---------- Scroll to Top ---------- */
