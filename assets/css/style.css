@@ -5351,17 +5351,20 @@ img, svg {
 .footer-cta-band {
     position: relative;
     z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 1.75rem;
-    background: var(--surface);
+    gap: 2.25rem;
+    background:
+        radial-gradient(circle at 92% 14%, var(--accent-tint) 0%, transparent 48%),
+        radial-gradient(circle at 8% 92%, var(--info-tint) 0%, transparent 45%),
+        var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 2rem 2.25rem;
+    padding: 2.25rem 2.5rem;
     margin-bottom: 3rem;
     overflow: hidden;
+    box-shadow: var(--shadow-sm);
 }
 
 .footer-cta-band::before {
@@ -5373,31 +5376,163 @@ img, svg {
 }
 
 .footer-cta-copy {
-    flex: 1 1 360px;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-cta-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.footer-cta-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.footer-cta-location i {
+    color: var(--accent-text);
+    font-size: 0.8rem;
 }
 
 .footer-cta-title {
     font-family: var(--font-display);
-    font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+    font-size: clamp(1.45rem, 1.15rem + 0.95vw, 2rem);
     font-weight: 700;
-    letter-spacing: -0.02em;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
     color: var(--text);
-    margin: 0.75rem 0 0.4rem;
+    margin: 0.95rem 0 0.55rem;
 }
 
 .footer-cta-sub {
-    font-size: 0.94rem;
+    font-size: 0.96rem;
+    line-height: 1.65;
     color: var(--text-muted);
     margin: 0;
     max-width: 54ch;
 }
 
-.footer-cta-actions {
+.footer-cta-pillars {
+    list-style: none;
+    padding: 0;
+    margin: 1.15rem 0 0;
     display: flex;
     flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.footer-cta-pillars li {
+    display: inline-flex;
     align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.footer-cta-pillars i {
+    color: var(--accent-text);
+    font-size: 0.84rem;
+}
+
+.footer-cta-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    padding: 1.35rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    min-width: 0;
+}
+
+.footer-cta-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.footer-cta-panel-kicker {
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+}
+
+.footer-cta-panel-note {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-faint);
+}
+
+.footer-cta-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+}
+
+.footer-cta-actions .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+.footer-cta-direct {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: border-color 0.25s ease, transform 0.25s var(--ease);
+    min-width: 0;
+}
+
+.footer-cta-direct:hover {
+    border-color: var(--accent-border-strong);
+    transform: translateY(-1px);
+}
+
+.footer-cta-direct-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    flex-shrink: 0;
+}
+
+.footer-cta-direct-value {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .footer-main {

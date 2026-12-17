@@ -364,19 +364,13 @@
 
     /* Footer — 2 columns on tablet */
     .footer-cta-band {
-        padding: 1.5rem;
-    }
-
-    .footer-cta-copy {
-        flex: 1 1 100%;
+        grid-template-columns: 1fr;
+        padding: 1.6rem;
+        gap: 1.5rem;
     }
 
     .footer-cta-actions {
-        width: 100%;
-    }
-
-    .footer-cta-actions .btn {
-        flex: 1 1 160px;
+        grid-template-columns: 1fr 1fr;
     }
 
     .footer-main {
@@ -752,8 +746,22 @@
 
     .footer-cta-band {
         padding: 1.25rem 1.15rem;
-        gap: 1.15rem;
+        gap: 1.2rem;
         margin-bottom: 2.25rem;
+    }
+
+    .footer-cta-panel {
+        padding: 1.05rem;
+    }
+
+    .footer-cta-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-cta-direct {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
     }
 
     .footer-main {
