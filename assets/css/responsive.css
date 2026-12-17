@@ -546,12 +546,22 @@
     }
 
     /* Hero Bento Snapshot mobile */
+    .hero-bento,
+    .hero-stack-bar {
+        max-width: 100%;
+        margin-left: 0;
+    }
+
     .hero-bento {
-        padding: 1.15rem;
+        padding: 0.9rem;
     }
 
     .hero-bento-grid {
         grid-template-columns: 1fr;
+    }
+
+    .hero-bento-tile {
+        padding: 0.7rem 0.8rem;
     }
 
     .hero-bento-tile.is-metric {
