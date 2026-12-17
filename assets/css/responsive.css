@@ -647,10 +647,14 @@
 
     /* About */
     .about-story-card,
-    .facts-card,
     .mv-card {
         padding: 1.25rem 1.15rem;
         gap: 1rem;
+    }
+
+    .facts-card {
+        padding: 1.1rem 0.95rem;
+        gap: 0.9rem;
     }
 
     .about-badge {
@@ -663,14 +667,30 @@
     }
 
     .fact-item {
-        gap: 0.75rem;
-        padding: 0.8rem 0.9rem;
+        gap: 0.7rem;
+        padding: 0.78rem 0.85rem;
     }
 
     .fact-icon {
-        width: 2.15rem;
-        height: 2.15rem;
-        font-size: 0.95rem;
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.92rem;
+    }
+
+    .fact-body {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .fact-value {
+        font-size: clamp(0.82rem, 3.6vw, 0.92rem);
+        line-height: 1.45;
+        word-break: normal;
+        overflow-wrap: break-word;
+    }
+
+    .contact-info-item a {
+        font-size: clamp(0.84rem, 3.6vw, 0.95rem);
     }
 
     /* Stats strips — 3-column grid prevents 2+1 orphan wrap */
