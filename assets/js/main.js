@@ -421,4 +421,228 @@
             }
         });
     }
+
+    // Progressive enhancement for .contact-select dropdowns (desktop popover + mobile bottom sheet)
+    var nativeSelects = document.querySelectorAll('select.contact-select');
+    if (nativeSelects.length) {
+        var openSelectWrapper = null;
+
+        var closeSelect = function (wrapper, restoreFocus) {
+            if (!wrapper) {
+                return;
+            }
+            var trigger = wrapper.querySelector('.custom-select-trigger');
+            var panel = wrapper.querySelector('.custom-select-panel');
+            var backdrop = wrapper.querySelector('.custom-select-backdrop');
+            wrapper.classList.remove('is-open');
+            if (trigger) {
+                trigger.setAttribute('aria-expanded', 'false');
+                if (restoreFocus) {
+                    trigger.focus();
+                }
+            }
+            if (panel) {
+                panel.hidden = true;
+            }
+            if (backdrop) {
+                backdrop.hidden = true;
+            }
+            if (openSelectWrapper === wrapper) {
+                openSelectWrapper = null;
+            }
+            document.body.classList.remove('has-select-sheet');
+        };
+
+        nativeSelects.forEach(function (selectEl) {
+            if (selectEl.dataset.enhanced === 'true') {
+                return;
+            }
+            selectEl.dataset.enhanced = 'true';
+
+            var wrapper = document.createElement('div');
+            wrapper.className = 'custom-select';
+            selectEl.parentNode.insertBefore(wrapper, selectEl);
+            wrapper.appendChild(selectEl);
+            selectEl.classList.add('custom-select-native');
+            selectEl.tabIndex = -1;
+            selectEl.setAttribute('aria-hidden', 'true');
+
+            var trigger = document.createElement('button');
+            trigger.type = 'button';
+            trigger.className = 'contact-input custom-select-trigger';
+            trigger.setAttribute('aria-haspopup', 'listbox');
+            trigger.setAttribute('aria-expanded', 'false');
+
+            var valueSpan = document.createElement('span');
+            valueSpan.className = 'custom-select-value';
+
+            var chevronSpan = document.createElement('span');
+            chevronSpan.className = 'custom-select-chevron';
+            chevronSpan.setAttribute('aria-hidden', 'true');
+            chevronSpan.innerHTML = '<i class="bi bi-chevron-down"></i>';
+
+            trigger.appendChild(valueSpan);
+            trigger.appendChild(chevronSpan);
+            wrapper.appendChild(trigger);
+
+            var backdrop = document.createElement('div');
+            backdrop.className = 'custom-select-backdrop';
+            backdrop.hidden = true;
+            wrapper.appendChild(backdrop);
+
+            var panel = document.createElement('div');
+            panel.className = 'custom-select-panel';
+            panel.setAttribute('role', 'listbox');
+            panel.hidden = true;
+
+            var labelEl = selectEl.id ? document.querySelector('label[for="' + selectEl.id + '"]') : null;
+            var sheetTitle = labelEl ? labelEl.textContent.replace('*', '').trim() : 'Select an option';
+
+            var sheetHead = document.createElement('div');
+            sheetHead.className = 'custom-select-sheet-head';
+            sheetHead.innerHTML = '<span class="custom-select-sheet-handle" aria-hidden="true"></span>' +
+                '<div class="custom-select-sheet-bar">' +
+                '<span class="custom-select-sheet-title">' + sheetTitle + '</span>' +
+                '<button type="button" class="custom-select-sheet-close" aria-label="Close options"><i class="bi bi-x-lg" aria-hidden="true"></i></button>' +
+                '</div>';
+            panel.appendChild(sheetHead);
+
+            var optionsList = document.createElement('div');
+            optionsList.className = 'custom-select-options';
+            panel.appendChild(optionsList);
+            wrapper.appendChild(panel);
+
+            var optionButtons = [];
+            Array.prototype.forEach.call(selectEl.options, function (opt) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'custom-select-option';
+                btn.setAttribute('role', 'option');
+                btn.dataset.value = opt.value;
+                if (opt.value === '') {
+                    btn.classList.add('is-placeholder-opt');
+                }
+                var labelSpan = document.createElement('span');
+                labelSpan.className = 'custom-select-option-label';
+                labelSpan.textContent = opt.textContent;
+
+                var checkSpan = document.createElement('span');
+                checkSpan.className = 'custom-select-option-check';
+                checkSpan.setAttribute('aria-hidden', 'true');
+                checkSpan.innerHTML = '<i class="bi bi-check2"></i>';
+
+                btn.appendChild(labelSpan);
+                btn.appendChild(checkSpan);
+                optionsList.appendChild(btn);
+                optionButtons.push(btn);
+
+                btn.addEventListener('click', function () {
+                    selectEl.value = opt.value;
+                    selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+                    syncDisplay();
+                    closeSelect(wrapper, true);
+                });
+            });
+
+            function syncDisplay() {
+                var selectedOpt = selectEl.options[selectEl.selectedIndex] || selectEl.options[0];
+                var currentVal = selectEl.value;
+                valueSpan.textContent = selectedOpt ? selectedOpt.textContent : '';
+                trigger.classList.toggle('is-placeholder', currentVal === '');
+                optionButtons.forEach(function (btn) {
+                    var isSel = btn.dataset.value === currentVal;
+                    btn.classList.toggle('is-selected', isSel);
+                    btn.setAttribute('aria-selected', isSel ? 'true' : 'false');
+                });
+            }
+
+            syncDisplay();
+
+            var openSelect = function () {
+                if (openSelectWrapper && openSelectWrapper !== wrapper) {
+                    closeSelect(openSelectWrapper, false);
+                }
+                panel.hidden = false;
+                backdrop.hidden = false;
+                wrapper.classList.add('is-open');
+                trigger.setAttribute('aria-expanded', 'true');
+                openSelectWrapper = wrapper;
+                if (window.matchMedia('(max-width: 640px)').matches) {
+                    document.body.classList.add('has-select-sheet');
+                }
+                var activeBtn = wrapper.querySelector('.custom-select-option.is-selected') || optionButtons[0];
+                if (activeBtn) {
+                    activeBtn.focus();
+                }
+            };
+
+            trigger.addEventListener('click', function () {
+                if (wrapper.classList.contains('is-open')) {
+                    closeSelect(wrapper, false);
+                } else {
+                    openSelect();
+                }
+            });
+
+            trigger.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openSelect();
+                }
+            });
+
+            panel.addEventListener('keydown', function (e) {
+                var currentIdx = optionButtons.indexOf(document.activeElement);
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeSelect(wrapper, true);
+                } else if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    var next = optionButtons[Math.min(currentIdx + 1, optionButtons.length - 1)] || optionButtons[0];
+                    if (next) next.focus();
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    var prev = optionButtons[Math.max(currentIdx - 1, 0)] || optionButtons[0];
+                    if (prev) prev.focus();
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    if (optionButtons[0]) optionButtons[0].focus();
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    if (optionButtons.length) optionButtons[optionButtons.length - 1].focus();
+                }
+            });
+
+            backdrop.addEventListener('click', function () {
+                closeSelect(wrapper, true);
+            });
+
+            var sheetCloseBtn = sheetHead.querySelector('.custom-select-sheet-close');
+            if (sheetCloseBtn) {
+                sheetCloseBtn.addEventListener('click', function () {
+                    closeSelect(wrapper, true);
+                });
+            }
+
+            if (labelEl) {
+                labelEl.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    trigger.focus();
+                });
+            }
+
+            selectEl.addEventListener('change', syncDisplay);
+            if (selectEl.form) {
+                selectEl.form.addEventListener('reset', function () {
+                    setTimeout(syncDisplay, 0);
+                });
+            }
+        });
+
+        document.addEventListener('click', function (e) {
+            if (openSelectWrapper && !openSelectWrapper.contains(e.target)) {
+                closeSelect(openSelectWrapper, false);
+            }
+        });
+    }
 })();
