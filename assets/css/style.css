@@ -1194,6 +1194,23 @@ img, svg {
     align-items: center;
     justify-content: center;
     font-size: 0.82rem;
+    transition: transform 0.25s var(--ease), background-color 0.25s ease, color 0.25s ease;
+}
+
+.hero-bento-tile:hover .hero-bento-icon {
+    transform: scale(1.08) rotate(-3deg);
+    background: var(--btn-bg);
+    color: #FFFFFF;
+}
+
+.hero-bento-tile:hover .hero-bento-icon.is-info {
+    background: var(--info-text);
+    color: #FFFFFF;
+}
+
+.hero-bento-tile:hover .hero-bento-icon.is-success {
+    background: var(--success-text);
+    color: #FFFFFF;
 }
 
 .hero-bento-icon.is-info {
@@ -2537,6 +2554,15 @@ img, svg {
     justify-content: center;
     font-size: 0.88rem;
     flex-shrink: 0;
+    transition: transform 0.25s var(--ease), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.exp-org-item:hover .exp-org-icon,
+.exp-org-icon:hover {
+    transform: translateY(-2px) scale(1.06);
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: #FFFFFF;
 }
 
 .exp-org-label {
@@ -3432,6 +3458,14 @@ img, svg {
     justify-content: center;
     font-size: 0.95rem;
     flex-shrink: 0;
+    transition: transform 0.25s var(--ease), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.skills-domain-card:hover .skills-domain-icon {
+    transform: scale(1.08) rotate(-3deg);
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: #FFFFFF;
 }
 
 .skills-domain-title h4 {
@@ -3599,6 +3633,14 @@ img, svg {
     justify-content: center;
     font-size: 1.05rem;
     flex-shrink: 0;
+    transition: transform 0.25s var(--ease), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.skills-cap-card:hover .skills-cap-icon {
+    transform: scale(1.08) rotate(-3deg);
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: #FFFFFF;
 }
 
 .skills-cap-meta {
@@ -3671,6 +3713,20 @@ img, svg {
     justify-content: center;
     font-size: 1.05rem;
     flex-shrink: 0;
+    transition: transform 0.25s var(--ease), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.skills-bottom-card:hover .skills-bottom-icon {
+    transform: scale(1.08) rotate(-3deg);
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: #FFFFFF;
+}
+
+.skills-bottom-card:hover .skills-bottom-icon.is-success {
+    background: var(--success-text);
+    border-color: var(--success-text);
+    color: #FFFFFF;
 }
 
 .skills-bottom-icon.is-success {
@@ -4777,6 +4833,15 @@ img, svg {
     color: var(--accent-text);
     font-size: 1.05rem;
     flex-shrink: 0;
+    transition: transform 0.25s var(--ease), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.fact-item:hover .fact-icon,
+.fact-icon:hover {
+    transform: translateY(-2px) scale(1.06);
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: #FFFFFF;
 }
 
 .fact-body {
@@ -4886,6 +4951,26 @@ img, svg {
     border: 1px solid var(--accent-border);
     color: var(--accent-text);
     font-size: 1.3rem;
+    transition: transform 0.25s var(--ease), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.mv-card:hover .mv-icon {
+    transform: scale(1.08) rotate(-3deg);
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: #FFFFFF;
+}
+
+.mv-card:hover .mv-icon-alt {
+    background: var(--info-text);
+    border-color: var(--info-text);
+    color: #FFFFFF;
+}
+
+.mv-card:hover .mv-icon-goal {
+    background: var(--success-text);
+    border-color: var(--success-text);
+    color: #FFFFFF;
 }
 
 .mv-num {
@@ -5166,6 +5251,15 @@ img, svg {
     border: 1px solid var(--accent-border);
     color: var(--accent-text);
     font-size: 1.6rem;
+    transition: transform 0.25s var(--ease), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.learning-banner:hover .learning-icon,
+.learning-icon:hover {
+    transform: scale(1.08) rotate(-4deg);
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: #FFFFFF;
 }
 
 .learning-tags {
@@ -5418,6 +5512,16 @@ img, svg {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    transition: transform 0.25s var(--ease), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.footer-contact li:hover .footer-contact-icon,
+.footer-contact-icon:hover {
+    transform: translateY(-2px) scale(1.06);
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px -8px var(--glow-accent);
 }
 
 .footer-contact-meta {
